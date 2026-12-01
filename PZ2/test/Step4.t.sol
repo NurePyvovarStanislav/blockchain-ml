@@ -3,9 +3,8 @@ pragma solidity 0.8.28;
 
 import {Test} from "forge-std/Test.sol";
 import {Treasury} from "../src/Treasury.sol";
-import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 
-/// @dev 1. Вразлива копія скарбниці (без nonReentrant та з оновленням стану ПІСЛЯ переказу)
+/// @dev 1. Вразлива копія скарбниці (без nonReentrant та з порушенням CEI)
 contract VulnerableTreasury {
     uint256 public totalClaimable;
     mapping(address => uint256) public claimable;
@@ -17,27 +16,50 @@ contract VulnerableTreasury {
         totalClaimable += amount;
     }
 
-    // Навмисно вразлива версія функції claim()
     function claim() external {
         uint256 amount = claimable[msg.sender];
         require(amount > 0, "NothingToClaim");
 
-        // ПОМИЛКА: зовнішній виклик відбувається ДО обнулення балансу (порушення CEI)
+        // ПОМИЛКА: зовнішній виклик виконується ДО обнулення балансу
         (bool success,) = payable(msg.sender).call{value: amount}("");
         require(success, "PaymentFailed");
 
-        // Стан оновлюється занадто пізно
         claimable[msg.sender] = 0;
         totalClaimable -= amount;
     }
 }
 
-/// @dev Єдиний інтерфейс для тестування обох версій одним контрактом-атакуючим
+/// @dev 2. Проміжна версія: БЕЗ nonReentrant, але з правильним порядком CEI
+contract CeiOnlyTreasury {
+    uint256 public totalClaimable;
+    mapping(address => uint256) public claimable;
+
+    receive() external payable {}
+
+    function reserve(address recipient, uint256 amount) external {
+        claimable[recipient] += amount;
+        totalClaimable += amount;
+    }
+
+    function claim() external {
+        uint256 amount = claimable[msg.sender];
+        require(amount > 0, "NothingToClaim");
+
+        // Правильний CEI: спочатку оновлюємо стан
+        claimable[msg.sender] = 0;
+        totalClaimable -= amount;
+
+        // Потім робимо зовнішній виклик
+        (bool success,) = payable(msg.sender).call{value: amount}("");
+        require(success, "PaymentFailed");
+    }
+}
+
 interface IClaimableTreasury {
     function claim() external;
 }
 
-/// @dev 2. Контракт-одержувач, що виконує повторний вхід (Reentrancy) при отриманні ETH
+/// @dev 3. Контракт-атакуючий, що виконує повторний вхід при отриманні ETH
 contract ReentrantReceiver {
     IClaimableTreasury public target;
     uint256 public stepAmount;
@@ -52,46 +74,59 @@ contract ReentrantReceiver {
     }
 
     receive() external payable {
-        // Якщо на балансі скарбниці ще вистачає коштів на повторну виплату — викликаємо claim() знову
+        // Глибина повторного входу обмежена перевіркою залишку на балансі скарбниці
         if (address(target).balance >= stepAmount) {
             target.claim();
         }
     }
 }
 
-/// @dev Заглушка контракту голосування, щоб пройти перевірку target.code.length > 0 у bindGovernance()
 contract MockGovernance {}
 
-/// @dev 3. Порівняльні тести для Кроку 4
-contract Step4ReentrancyTest is Test {
+/// @dev 4. Порівняльні тести для Кроку 4
+contract Step4Test is Test {
     address admin = address(0xA11CE);
     address pauser = address(0xB0B);
     address bob = address(0xD00D);
     address governance;
 
     function setUp() public {
-        // Розгортаємо контракт-заглушку для коректної прив'язки до Treasury
         governance = address(new MockGovernance());
     }
 
-    // ТЕСТ 1: Повторний вхід ВДАЄТЬСЯ на вразливій копії
+    // ТЕСТ 1: Повторний вхід ВДАЄТЬСЯ на вразливій версії (ні CEI, ні nonReentrant)
     function test_ReentrancySucceedsOnVulnerableVersion() public {
         VulnerableTreasury vulnTreasury = new VulnerableTreasury();
         ReentrantReceiver receiver = new ReentrantReceiver(address(vulnTreasury));
 
-        // Поповнюємо скарбницю на 1.00 ETH: 0.40 ETH для атакуючого та 0.60 ETH для Боба
         vm.deal(address(vulnTreasury), 1.00 ether);
         vulnTreasury.reserve(address(receiver), 0.40 ether);
         vulnTreasury.reserve(bob, 0.60 ether);
 
-        // Запускаємо виведення: замість належних 0.40 ETH контракт забирає 0.80 ETH (включно з чужими коштами)
         receiver.executeWithdraw(0.40 ether);
 
         assertEq(address(receiver).balance, 0.80 ether, "Receiver drained extra funds");
-        assertEq(address(vulnTreasury).balance, 0.20 ether, "Treasury lost Bob's reserved funds");
+        assertEq(address(vulnTreasury).balance, 0.20 ether, "Treasury became insolvent for Bob");
     }
 
-    // ТЕСТ 2: Той самий повторний вхід ПРОВАЛЮЄТЬСЯ на захищеному контракті Treasury
+    // ТЕСТ 2: Повторний вхід БЛОКУЄТЬСЯ самим лише патерном CEI (навіть без nonReentrant)
+    function test_CeiAloneBlocksReentrancy() public {
+        CeiOnlyTreasury ceiTreasury = new CeiOnlyTreasury();
+        ReentrantReceiver receiver = new ReentrantReceiver(address(ceiTreasury));
+
+        vm.deal(address(ceiTreasury), 1.00 ether);
+        ceiTreasury.reserve(address(receiver), 0.40 ether);
+        ceiTreasury.reserve(bob, 0.60 ether);
+
+        // Вкладений claim() падає з "NothingToClaim", бо баланс вже 0; call повертає false -> "PaymentFailed"
+        vm.expectRevert(bytes("PaymentFailed"));
+        receiver.executeWithdraw(0.40 ether);
+
+        assertEq(address(receiver).balance, 0 ether);
+        assertEq(address(ceiTreasury).balance, 1.00 ether);
+    }
+
+    // ТЕСТ 3: Повторний вхід БЛОКУЄТЬСЯ в основному контракті Treasury (CEI + nonReentrant)
     function test_ReentrancyFailsOnProtectedTreasury() public {
         Treasury safeTreasury = new Treasury(admin, pauser);
         vm.prank(admin);
@@ -99,7 +134,6 @@ contract Step4ReentrancyTest is Test {
 
         ReentrantReceiver receiver = new ReentrantReceiver(address(safeTreasury));
 
-        // Поповнюємо захищену скарбницю на 1.00 ETH та створюємо ті самі резерви
         vm.deal(address(this), 1.00 ether);
         safeTreasury.deposit{value: 1.00 ether}();
 
@@ -108,11 +142,10 @@ contract Step4ReentrancyTest is Test {
         safeTreasury.reservePayment(2, bob, 0.60 ether);
         vm.stopPrank();
 
-        // Очікуємо, що при спробі повторного входу спрацює захист ReentrancyGuard
+        // Вкладений claim() падає з ReentrancyGuardReentrantCall(); call повертає false -> PaymentFailed()
         vm.expectRevert(Treasury.PaymentFailed.selector);
         receiver.executeWithdraw(0.40 ether);
 
-        // Увесь 1.00 ETH залишився у повній безпеці на балансі скарбниці
         assertEq(address(receiver).balance, 0 ether);
         assertEq(address(safeTreasury).balance, 1.00 ether);
     }
