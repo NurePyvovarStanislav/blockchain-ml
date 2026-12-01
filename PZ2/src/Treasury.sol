@@ -39,7 +39,7 @@ contract Treasury is AccessControl, Pausable, ReentrancyGuard, ITreasury {
     /// @notice Bind the governance contract once. Verify the address before calling.
     function bindGovernance(address target) external onlyRole(DEFAULT_ADMIN_ROLE) {
         if (governance != address(0)) revert GovernanceAlreadyBound();
-        if (target.code.length == 0) revert InvalidAddress();
+        if (target == address(0) || target.code.length == 0) revert InvalidAddress();
         governance = target;
         emit GovernanceBound(target);
     }
@@ -77,14 +77,15 @@ contract Treasury is AccessControl, Pausable, ReentrancyGuard, ITreasury {
     }
 
     /// @notice Withdraw the caller's entire reserved payment, using CEI and reentrancy protection.
-    function claim() external whenNotPaused nonReentrant {
+    function claim() external nonReentrant whenNotPaused {
         uint256 amount = claimable[msg.sender];
         if (amount == 0) revert NothingToClaim();
         claimable[msg.sender] = 0;
         totalClaimable -= amount;
+        // The event and all accounting roll back if the interaction fails.
+        emit PaymentClaimed(msg.sender, amount);
         (bool success,) = payable(msg.sender).call{value: amount}("");
         if (!success) revert PaymentFailed();
-        emit PaymentClaimed(msg.sender, amount);
     }
 
     /// @notice Stop reservations and withdrawals.

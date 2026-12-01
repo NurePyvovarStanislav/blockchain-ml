@@ -203,8 +203,9 @@ contract DAOGovernance is AccessControl, Pausable {
         _requireState(p, State.Queued);
         if (block.timestamp < p.readyAt) revert TimelockActive(p.readyAt);
         p.outcome = State.Executed;
-        treasury.reservePayment(id, p.recipient, p.amount);
+        // On a failed reservation, both the state and event are reverted.
         emit ProposalExecuted(id, p.recipient, p.amount);
+        treasury.reservePayment(id, p.recipient, p.amount);
     }
 
     /// @notice Pause creation and execution, not voting or finalization.
