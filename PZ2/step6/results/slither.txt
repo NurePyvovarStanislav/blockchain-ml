@@ -1,0 +1,32 @@
+'forge clean' running (wd: C:\Users\ASUS\vsProj\blockchain-ml\PZ2)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: C:\Users\ASUS\vsProj\blockchain-ml\PZ2)
+
+Detector: incorrect-equality
+DAOGovernance.propose(address,uint256,string) (src/DAOGovernance.sol#103-124) uses a dangerous strict equality:
+	- block.number == 0 (src/DAOGovernance.sol#109)
+DAOGovernance.propose(address,uint256,string) (src/DAOGovernance.sol#103-124) uses a dangerous strict equality:
+	- supply == 0 (src/DAOGovernance.sol#112)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+
+Detector: unused-return
+GovernanceToken._update(address,address,uint256) (src/GovernanceToken.sol#41-49) ignores return value by _balancesAt[from].push(key,SafeCast.toUint208(balanceOf(from))) (src/GovernanceToken.sol#44)
+GovernanceToken._update(address,address,uint256) (src/GovernanceToken.sol#41-49) ignores return value by _balancesAt[to].push(key,SafeCast.toUint208(balanceOf(to))) (src/GovernanceToken.sol#45)
+GovernanceToken._update(address,address,uint256) (src/GovernanceToken.sol#41-49) ignores return value by _supplyAt.push(key,SafeCast.toUint208(totalSupply())) (src/GovernanceToken.sol#47)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return
+
+Detector: timestamp
+DAOGovernance._state(DAOGovernance.StoredProposal) (src/DAOGovernance.sol#136-141) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < p.commitEnd (src/DAOGovernance.sol#138)
+	- block.timestamp < p.revealEnd (src/DAOGovernance.sol#139)
+DAOGovernance.execute(uint256) (src/DAOGovernance.sol#234-242) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < p.readyAt (src/DAOGovernance.sol#237)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: low-level-calls
+Low level call in Treasury.claim() (src/Treasury.sol#88-97):
+	- (success,None) = address(msg.sender).call{value: amount}() (src/Treasury.sol#95)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+. analyzed (23 contracts with 102 detectors), 8 result(s) found

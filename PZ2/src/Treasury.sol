@@ -4,6 +4,7 @@ pragma solidity 0.8.28;
 import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
 import {Pausable} from "@openzeppelin/contracts/utils/Pausable.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+import {BitMaps} from "@openzeppelin/contracts/utils/structs/BitMaps.sol";
 import {ITreasury} from "./interfaces/ITreasury.sol";
 
 /// @title Treasury
@@ -13,7 +14,14 @@ contract Treasury is AccessControl, Pausable, ReentrancyGuard, ITreasury {
     address public governance;
     uint256 public totalClaimable;
     mapping(address => uint256) public claimable;
-    mapping(uint256 => bool) public reservedProposal;
+    using BitMaps for BitMaps.BitMap;
+    // Each word stores flags for 256 proposal IDs, rather than one word per ID.
+    BitMaps.BitMap private _reservedProposals;
+
+    /// @notice Whether a proposal has already been reserved (same external getter as before).
+    function reservedProposal(uint256 proposalId) public view returns (bool) {
+        return _reservedProposals.get(proposalId);
+    }
 
     error InvalidAddress();
     error ZeroAmount();
@@ -67,10 +75,10 @@ contract Treasury is AccessControl, Pausable, ReentrancyGuard, ITreasury {
         if (msg.sender != governance) revert NotGovernance(msg.sender);
         if (recipient == address(0) || recipient == address(this)) revert InvalidAddress();
         if (amount == 0) revert ZeroAmount();
-        if (reservedProposal[proposalId]) revert AlreadyReserved(proposalId);
+        if (_reservedProposals.get(proposalId)) revert AlreadyReserved(proposalId);
         uint256 available = availableBalance();
         if (amount > available) revert InsufficientAvailable(available, amount);
-        reservedProposal[proposalId] = true;
+        _reservedProposals.set(proposalId);
         claimable[recipient] += amount;
         totalClaimable += amount;
         emit PaymentReserved(proposalId, recipient, amount);

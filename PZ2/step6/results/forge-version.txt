@@ -1,0 +1,4 @@
+forge Version: 1.10.1
+Commit SHA: 7c15a1dd0ca75f2b4d6d7961ac55aacbe5cf6378
+Build Timestamp: 2026-11-26T18:58:16.215539000Z (1795719496)
+Build Profile: build

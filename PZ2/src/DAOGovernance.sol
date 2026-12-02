@@ -3,6 +3,7 @@ pragma solidity 0.8.28;
 
 import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
 import {Pausable} from "@openzeppelin/contracts/utils/Pausable.sol";
+import {SafeCast} from "@openzeppelin/contracts/utils/math/SafeCast.sol";
 import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
 import {IGovernanceToken} from "./interfaces/IGovernanceToken.sol";
 import {ITreasury} from "./interfaces/ITreasury.sol";
@@ -37,8 +38,24 @@ contract DAOGovernance is AccessControl, Pausable {
         State outcome; // Commit is the sentinel until finalization.
         string description;
     }
+    // Compact internal storage. The public Proposal DTO keeps its original ABI.
+    // 48 + 64 + 64 + 64 + 8 = 248 bits in a single storage slot.
+    struct StoredProposal {
+        address proposer;
+        address recipient;
+        uint256 amount;
+        uint48 snapshotBlock;
+        uint64 commitEnd;
+        uint64 revealEnd;
+        uint64 readyAt;
+        State outcome;
+        uint256 quorum;
+        uint256 forVotes;
+        uint256 againstVotes;
+        string description;
+    }
     struct Ballot { bytes32 commitment; bool revealed; }
-    mapping(uint256 => Proposal) private _proposals;
+    mapping(uint256 => StoredProposal) private _proposals;
     mapping(uint256 => mapping(address => Ballot)) private _ballots;
 
     error InvalidConfiguration();
@@ -94,36 +111,36 @@ contract DAOGovernance is AccessControl, Pausable {
         uint256 supply = token.totalSupplyAt(snapshot);
         if (supply == 0) revert EmptySnapshot();
         id = ++proposalCount;
-        Proposal storage p = _proposals[id];
+        StoredProposal storage p = _proposals[id];
         p.proposer = msg.sender;
         p.recipient = recipient;
         p.amount = amount;
-        p.snapshotBlock = snapshot;
-        p.commitEnd = block.timestamp + commitDuration;
-        p.revealEnd = p.commitEnd + revealDuration;
+        p.snapshotBlock = SafeCast.toUint48(snapshot);
+        p.commitEnd = SafeCast.toUint64(block.timestamp + commitDuration);
+        p.revealEnd = SafeCast.toUint64(uint256(p.commitEnd) + revealDuration);
         p.quorum = Math.mulDiv(supply, QUORUM_PERCENT, 100, Math.Rounding.Ceil);
         p.description = description;
         _emitCreated(id, p);
     }
 
-    function _emitCreated(uint256 id, Proposal storage p) private {
+    function _emitCreated(uint256 id, StoredProposal storage p) private {
         emit ProposalCreated(id, p.proposer, p.recipient, p.amount, p.snapshotBlock,
             p.commitEnd, p.revealEnd, p.quorum, p.description);
     }
 
-    function _proposal(uint256 id) private view returns (Proposal storage p) {
+    function _proposal(uint256 id) private view returns (StoredProposal storage p) {
         if (id == 0 || id > proposalCount) revert ProposalNotFound(id);
         return _proposals[id];
     }
 
-    function _state(Proposal storage p) private view returns (State) {
+    function _state(StoredProposal storage p) private view returns (State) {
         if (p.outcome != State.Commit) return p.outcome;
         if (block.timestamp < p.commitEnd) return State.Commit;
         if (block.timestamp < p.revealEnd) return State.Reveal;
         return State.AwaitingFinalization;
     }
 
-    function _requireState(Proposal storage p, State expected) private view {
+    function _requireState(StoredProposal storage p, State expected) private view {
         State actual = _state(p);
         if (actual != expected) revert WrongPhase(expected, actual);
     }
@@ -132,7 +149,23 @@ contract DAOGovernance is AccessControl, Pausable {
     function state(uint256 id) external view returns (State) { return _state(_proposal(id)); }
 
     /// @notice Read the details of one proposal. Use state(id) for the effective phase.
-    function getProposal(uint256 id) external view returns (Proposal memory) { return _proposal(id); }
+    function getProposal(uint256 id) external view returns (Proposal memory) { return _asProposal(_proposal(id)); }
+
+    /// @dev Expand the packed storage representation without changing the external tuple.
+    function _asProposal(StoredProposal storage p) private view returns (Proposal memory result) {
+        result.proposer = p.proposer;
+        result.recipient = p.recipient;
+        result.amount = p.amount;
+        result.snapshotBlock = p.snapshotBlock;
+        result.commitEnd = p.commitEnd;
+        result.revealEnd = p.revealEnd;
+        result.readyAt = p.readyAt;
+        result.quorum = p.quorum;
+        result.forVotes = p.forVotes;
+        result.againstVotes = p.againstVotes;
+        result.outcome = p.outcome;
+        result.description = p.description;
+    }
 
     /// @notice Read at most 50 proposals; offset is zero-based, IDs are one-based.
     function getProposals(uint256 offset, uint256 limit) external view returns (Proposal[] memory page) {
@@ -140,7 +173,7 @@ contract DAOGovernance is AccessControl, Pausable {
         if (offset >= proposalCount) return new Proposal[](0);
         uint256 length = Math.min(limit, proposalCount - offset);
         page = new Proposal[](length);
-        for (uint256 i; i < length; ++i) page[i] = _proposals[offset + i + 1];
+        for (uint256 i; i < length; ++i) page[i] = _asProposal(_proposals[offset + i + 1]);
     }
 
     /// @notice Read a voter's public commitment and reveal flag.
@@ -162,7 +195,7 @@ contract DAOGovernance is AccessControl, Pausable {
 
     /// @notice Submit exactly one nonzero commitment from an eligible historical holder.
     function commitVote(uint256 id, bytes32 commitment) external {
-        Proposal storage p = _proposal(id);
+        StoredProposal storage p = _proposal(id);
         _requireState(p, State.Commit);
         if (commitment == bytes32(0)) revert InvalidCommitment();
         Ballot storage ballot = _ballots[id][msg.sender];
@@ -174,7 +207,7 @@ contract DAOGovernance is AccessControl, Pausable {
 
     /// @notice Reveal an earlier commitment once; tally the snapshot balance.
     function revealVote(uint256 id, bool support, bytes32 salt) external {
-        Proposal storage p = _proposal(id);
+        StoredProposal storage p = _proposal(id);
         _requireState(p, State.Reveal);
         Ballot storage ballot = _ballots[id][msg.sender];
         if (ballot.commitment == bytes32(0)) revert MissingCommitment();
@@ -189,17 +222,17 @@ contract DAOGovernance is AccessControl, Pausable {
 
     /// @notice Finalize after reveal deadline. Unrevealed commitments have no weight.
     function finalize(uint256 id) external {
-        Proposal storage p = _proposal(id);
+        StoredProposal storage p = _proposal(id);
         _requireState(p, State.AwaitingFinalization);
         bool passed = p.forVotes + p.againstVotes >= p.quorum && p.forVotes > p.againstVotes;
         p.outcome = passed ? State.Queued : State.Rejected;
-        if (passed) p.readyAt = block.timestamp + timelock;
+        if (passed) p.readyAt = SafeCast.toUint64(block.timestamp + timelock);
         emit ProposalFinalized(id, passed, p.forVotes, p.againstVotes, p.readyAt);
     }
 
     /// @notice Reserve a successful proposal after the delay. No ETH is pushed to its recipient.
     function execute(uint256 id) external whenNotPaused {
-        Proposal storage p = _proposal(id);
+        StoredProposal storage p = _proposal(id);
         _requireState(p, State.Queued);
         if (block.timestamp < p.readyAt) revert TimelockActive(p.readyAt);
         p.outcome = State.Executed;
