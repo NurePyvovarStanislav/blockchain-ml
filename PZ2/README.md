@@ -1,4 +1,4 @@
-# PZ2 — DAO voting (Step 6)
+# PZ2 — DAO voting (Step 7)
 
 Solidity 0.8.28, OpenZeppelin Contracts 5.2.0, Foundry. Install from the PZ2 directory in PowerShell:
 
@@ -112,3 +112,114 @@ be delayed. claim uses checked call after state update and emits before the exte
 receiver-specific failure reverts that payout. Governance binding must be verified at deployment.
 Pagination is bounded to 50 and descriptions to 256 bytes. This is a testnet learning project,
 not an audited production DAO. Sybil detection is out of scope until the laboratory extension.
+
+
+## Step 7 — deployment and verification
+
+No production contracts or tests are changed in this step. Use the same compiler, dependency
+versions and optimizer settings as Step 6. Run all commands from PZ2 (PowerShell).
+`script/Deploy.s.sol` deploys GovernanceToken, Treasury and DAOGovernance, binds the treasury,
+allocates voting tokens to a second account and funds the treasury. The deployer receives the
+admin, proposer and pauser roles. The script accepts public configuration from environment
+variables and only permits chain IDs 31337 and 11155111. Foundry handles signing; the script
+does not read a private key or password. `step7/deployment.py` checks all six actual receipts,
+contract code and initial state, and writes a public JSON manifest; it never signs or deploys.
+
+### A. Local Anvil
+
+Start a separate terminal and leave the node running:
+
+```powershell
+anvil --host 127.0.0.1 --port 8545 --chain-id 31337
+```
+
+In the project terminal, use the first two public addresses printed by a fresh default Anvil.
+The two well-known addresses below are **local-only**, not Sepolia accounts.
+
+```powershell
+$env:ETH_RPC_URL = "http://127.0.0.1:8545"
+$env:DEPLOYER_ADDRESS = "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+$env:VOTER_ADDRESS = "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
+$env:INITIAL_SUPPLY = "1000000000000000000000"
+$env:VOTER_TOKENS = "400000000000000000000"
+$env:COMMIT_SECONDS = "60"
+$env:REVEAL_SECONDS = "60"
+$env:TIMELOCK_SECONDS = "60"
+$env:TREASURY_WEI = "1000000000000000"
+forge build
+forge script script/Deploy.s.sol:Deploy --rpc-url $env:ETH_RPC_URL --sender $env:DEPLOYER_ADDRESS --unlocked --broadcast --slow
+python step7/deployment.py 31337
+```
+
+Only proceed if Forge reports successful on-chain execution and the Python checks pass.
+Save screenshots of the deployment and the final state. `deployments/31337.json` is the
+actual public deployment manifest, not a static hardcoded address file. Restarting Anvil
+without state persistence resets the chain; in that case, deploy again and regenerate the manifest.
+The default test mnemonic/private keys are public; never fund or use those accounts on Sepolia.
+
+### B. Sepolia
+
+Use two distinct test-only wallet addresses under your control, e.g. separate Rabby
+test accounts. The deployer needs enough Sepolia ETH for gas plus the configured treasury
+deposit; the second voter can receive tokens without gas but will need test ETH to vote later.
+Do not use a wallet holding real assets. Never share a private key, seed phrase or keystore password.
+Import the deployer's test-only private key into Foundry's encrypted local keystore once
+using the hidden prompt (not a command argument, not .env):
+
+```powershell
+cast wallet import pz2-sepolia --interactive
+cast wallet address --account pz2-sepolia
+```
+
+Use the RPC HTTPS endpoint for Sepolia from your RPC provider and the public addresses:
+```powershell
+$env:ETH_RPC_URL = Read-Host "Sepolia RPC URL"
+$env:DEPLOYER_ADDRESS = Read-Host "Sepolia deployer public address (keystore)"
+$env:VOTER_ADDRESS = Read-Host "Second Sepolia voter public address"
+$env:INITIAL_SUPPLY = "1000000000000000000000"
+$env:VOTER_TOKENS = "400000000000000000000"
+$env:COMMIT_SECONDS = "180"
+$env:REVEAL_SECONDS = "180"
+$env:TIMELOCK_SECONDS = "60"
+$env:TREASURY_WEI = "1000000000000000"
+cast chain-id --rpc-url $env:ETH_RPC_URL
+cast balance $env:DEPLOYER_ADDRESS --ether --rpc-url $env:ETH_RPC_URL
+forge script script/Deploy.s.sol:Deploy --rpc-url $env:ETH_RPC_URL --sender $env:DEPLOYER_ADDRESS
+```
+
+The chain ID MUST be 11155111. The last command simulates without sending transactions;
+check the printed estimated gas cost plus the treasury deposit against the test ETH balance.
+Adjust TREASURY_WEI if needed (positive wei amount); do not reduce voting durations
+below a practical testnet voting window. When ready, broadcast ONCE:
+
+```powershell
+forge script script/Deploy.s.sol:Deploy --rpc-url $env:ETH_RPC_URL --sender $env:DEPLOYER_ADDRESS --account pz2-sepolia --broadcast --slow
+python step7/deployment.py 11155111
+```
+
+Confirm the six transactions, save the JSON and screenshot. If the broadcast is only
+partially completed, stop and inspect the existing receipts; do not blindly redeploy.
+The checker reads the state at the last deployment block, so it verifies initial setup
+rather than a balance that may have changed during later voting. If your RPC does not
+serve that block, retry promptly or use an endpoint that can read historical state.
+
+### C. Verify all three existing Sepolia contracts
+
+Create an Etherscan API key in your own account. Keep it out of Git and screenshots.
+The verification requires the same compiler configuration and exact source code used for deployment.
+
+```powershell
+$env:ETHERSCAN_API_KEY = Read-Host "Etherscan API key"
+python step7/deployment.py 11155111 --verify
+```
+
+The helper uses the recorded constructor arguments with `cast abi-encode` and
+`forge verify-contract --chain 11155111 --watch`. It does not transmit any new transactions.
+Retry the verification command alone if the explorer is temporarily unavailable.
+Open each of the three manifest `explorer` URLs and confirm the verified source under
+the Contract / Code tab. A generated URL alone is not proof of verification.
+Record all three addresses, links, screenshots and actual receipt/fee data in the report.
+
+`deployments/31337.json` and `deployments/11155111.json` are public-only manifests useful
+for Step 8. The latter can be committed along with the code after verification. Do not
+commit `.env`, keystore files, `broadcast/`, or `cache/`; these may contain sensitive material.

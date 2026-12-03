@@ -1,0 +1,64 @@
+{
+  "chainId": 31337,
+  "deploymentBlock": 6,
+  "contracts": {
+    "GovernanceToken": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "Treasury": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+    "DAOGovernance": "0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0"
+  },
+  "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "secondVoter": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "supply": "1000000000000000000000",
+  "deployerTokens": "600000000000000000000",
+  "voterTokens": "400000000000000000000",
+  "treasuryWei": "1000000000000000",
+  "commitSeconds": 60,
+  "revealSeconds": 60,
+  "timelockSeconds": 60,
+  "transactions": [
+    {
+      "operation": "GovernanceToken",
+      "hash": "0x09a32e9ab481ec56a35f40054325f7a3ea4da58d90cb0113a5baa72d38803e99",
+      "block": 1,
+      "gasUsed": 1015659,
+      "gasPriceWei": "1000000001"
+    },
+    {
+      "operation": "Treasury",
+      "hash": "0xa85c75616f21b815c1e703ac668ab180b1aab712631b08ebf1bc462b0ec9bf9b",
+      "block": 2,
+      "gasUsed": 827348,
+      "gasPriceWei": "883463826"
+    },
+    {
+      "operation": "DAOGovernance",
+      "hash": "0xe0431c64c8e703760ee8578c6a3b28d282ef550f086e8334b057ab90a33698bf",
+      "block": 3,
+      "gasUsed": 1912137,
+      "gasPriceWei": "779121949"
+    },
+    {
+      "operation": "bindGovernance(address)",
+      "hash": "0xf112e1ebd01fe6950db3abdab8ae68058e4eae568770d8f57517892e173339ef",
+      "block": 4,
+      "gasUsed": 50263,
+      "gasPriceWei": "694146605"
+    },
+    {
+      "operation": "transfer(address,uint256)",
+      "hash": "0x199e9eccdc665ced53cd68d6cd2db892a7c3fb12aa57f12738ddbfc6a83159c7",
+      "block": 5,
+      "gasUsed": 127415,
+      "gasPriceWei": "607669029"
+    },
+    {
+      "operation": "deposit()",
+      "hash": "0xdd3a7a06b8c80ad1d69b426b5a3c423cc218a9ccaa622b43c9ae6889cc8b9bad",
+      "block": 6,
+      "gasUsed": 22708,
+      "gasPriceWei": "532355619"
+    }
+  ],
+  "totalGasUsed": 3955530,
+  "transactionFeesWei": "3360783708257522"
+}

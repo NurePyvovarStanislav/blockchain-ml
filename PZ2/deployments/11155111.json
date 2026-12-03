@@ -1,0 +1,69 @@
+{
+  "chainId": 11155111,
+  "deploymentBlock": 12259888,
+  "contracts": {
+    "GovernanceToken": "0x20889346cb38e039a83b9bfa2bd740c6698ea887",
+    "Treasury": "0x9a96f13bacaf42af0dd529da55b3584f8b7d133f",
+    "DAOGovernance": "0x03621bfb8d68e4b0342b7d93662fa3ebda6ade05"
+  },
+  "deployer": "0x0f0B2ebe6B5ABb6427df17D2B0b97FAe46809971",
+  "secondVoter": "0xFFf2AB841b2BA4e257Ee64744cED991Eb311beeE",
+  "supply": "1000000000000000000000",
+  "deployerTokens": "600000000000000000000",
+  "voterTokens": "400000000000000000000",
+  "treasuryWei": "1000000000000000",
+  "commitSeconds": 180,
+  "revealSeconds": 180,
+  "timelockSeconds": 60,
+  "transactions": [
+    {
+      "operation": "GovernanceToken",
+      "hash": "0x1067e7fee494a56155b17a9214470e4338ab155ab42191a9de50c65812e489e5",
+      "block": 12259882,
+      "gasUsed": 6496623,
+      "gasPriceWei": "10"
+    },
+    {
+      "operation": "Treasury",
+      "hash": "0xc41677d80dd4297e325198a83bfa5fd4976b2fe1f7a79248fd7c4c916132d124",
+      "block": 12259883,
+      "gasUsed": 5507834,
+      "gasPriceWei": "10"
+    },
+    {
+      "operation": "DAOGovernance",
+      "hash": "0xbbc5a8d34df3faf867e5840e1536cad85dcc07478de6e2fb4d8aad58d46269e0",
+      "block": 12259884,
+      "gasUsed": 13198103,
+      "gasPriceWei": "10"
+    },
+    {
+      "operation": "bindGovernance(address)",
+      "hash": "0x0ab9dd61b9523ae4bb95e1a8c4c2215aff21af450d8e1b4f9291c1fc2abcf31d",
+      "block": 12259885,
+      "gasUsed": 132783,
+      "gasPriceWei": "10"
+    },
+    {
+      "operation": "transfer(address,uint256)",
+      "hash": "0xc6221542d19a9372b490ddb3eb4ce5085c71df870c6334443785cb764c806fc4",
+      "block": 12259886,
+      "gasUsed": 487695,
+      "gasPriceWei": "10"
+    },
+    {
+      "operation": "deposit()",
+      "hash": "0xa0eb6f32da65cf77a73a49c97e3ccd4daf974797ae11945eb75f2aa06db4fabf",
+      "block": 12259888,
+      "gasUsed": 22708,
+      "gasPriceWei": "10"
+    }
+  ],
+  "totalGasUsed": 25845746,
+  "transactionFeesWei": "258457460",
+  "explorer": {
+    "GovernanceToken": "https://sepolia.etherscan.io/address/0x20889346cb38e039a83b9bfa2bd740c6698ea887#code",
+    "Treasury": "https://sepolia.etherscan.io/address/0x9a96f13bacaf42af0dd529da55b3584f8b7d133f#code",
+    "DAOGovernance": "https://sepolia.etherscan.io/address/0x03621bfb8d68e4b0342b7d93662fa3ebda6ade05#code"
+  }
+}
