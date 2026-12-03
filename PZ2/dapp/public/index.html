@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="uk">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAO Governance · PZ2</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="wrap top"><div><span class="eyebrow">ТБтМН · ПЗ 2</span><h1>DAO Governance</h1><p>Двоетапне голосування та спільна скарбниця</p></div>
+<div class="wallet"><span id="network" class="pill">Завантаження…</span><button id="connect" disabled>Підключити MetaMask</button><button id="switch" hidden>Змінити мережу</button></div></div></header>
+<main class="wrap">
+<div id="notice" class="notice" role="status">Підключіть MetaMask для роботи з контрактами.</div>
+<section class="summary">
+<div><span>Акаунт</span><strong id="account">—</strong><small id="roles">—</small></div>
+<div><span>Токени DGT</span><strong id="tokens">—</strong><small id="supply">—</small></div>
+<div><span>Скарбниця ETH</span><strong id="treasury">—</strong><small id="reserved">—</small></div>
+<div><span>Ваша виплата ETH</span><strong id="claimable">—</strong><button id="claim" data-action="claim" disabled>Отримати виплату</button></div>
+</section>
+<div class="columns">
+<section class="panel">
+<div class="section-title"><div><span class="eyebrow">01 · Управління</span><h2>Пропозиції</h2></div><span id="chain-block" class="muted">—</span></div>
+<form id="propose-form">
+<label>Отримувач ETH<input id="recipient" placeholder="0x…" required spellcheck="false"></label>
+<div class="inline"><label>Сума ETH<input id="amount" inputmode="decimal" value="0.0001" required></label><label>Опис<textarea id="description" rows="2" maxlength="256" placeholder="На що потрібні кошти" required></textarea></label></div>
+<button data-action="propose" disabled>Створити пропозицію</button>
+</form>
+<hr>
+<div class="section-title"><h3>Список пропозицій</h3><div class="controls"><button id="prev" class="secondary" disabled>←</button><span id="page">—</span><button id="next" class="secondary" disabled>→</button></div></div>
+<div id="proposals" class="list"><p class="muted">Немає даних.</p></div>
+</section>
+<section class="panel">
+<div class="section-title"><div><span class="eyebrow">02 · Голосування</span><h2 id="selected-title">Оберіть пропозицію</h2></div><span id="phase" class="pill">—</span></div>
+<div id="detail"><p class="muted">Спочатку створіть або виберіть пропозицію.</p></div>
+<div id="vote-actions" hidden>
+<div class="progress"><div id="for-bar"></div><div id="against-bar"></div></div>
+<div class="labeled"><span>За: <b id="for-votes">—</b></span><span>Проти: <b id="against-votes">—</b></span></div>
+<p id="ballot-status" class="notice">—</p>
+<form id="commit-form"><label>Ваш вибір<select id="support"><option value="yes">За</option><option value="no">Проти</option></select></label><button data-action="commit" disabled>Commit — подати хеш</button></form>
+<details id="secret-details"><summary>Резервна копія голосу (залишається у браузері)</summary>
+<p class="muted">Збережіть сіль до Reveal. Не публікуйте її і свій вибір, доки не настане фаза Reveal.</p>
+<div class="inline"><label>Вибір для Reveal<select id="reveal-choice"><option value="yes">За</option><option value="no">Проти</option></select></label><label>Сіль (bytes32)<input id="salt" type="password" autocomplete="off" placeholder="0x…"></label></div>
+<div class="controls"><button id="show-secret" class="secondary" type="button">Показати / приховати</button><button id="copy-secret" class="secondary" type="button">Копіювати сіль</button><button id="load-secret" class="secondary" type="button">Завантажити з браузера</button></div>
+</details>
+<div class="controls actions"><button id="reveal" data-action="reveal" disabled>Reveal — розкрити голос</button><button id="finalize" data-action="finalize" disabled>Фіналізувати</button><button id="execute" data-action="execute" disabled>Виконати рішення</button></div>
+</div>
+</section>
+</div>
+<div class="columns">
+<section class="panel"><span class="eyebrow">03 · Кошти</span><h2>Операції зі скарбницею</h2>
+<form id="deposit-form" class="inline"><label>Поповнення ETH<input id="deposit-amount" inputmode="decimal" value="0.0001" required></label><button data-action="deposit" disabled>Поповнити</button></form>
+<form id="transfer-form"><label>Отримувач DGT<input id="transfer-to" placeholder="0x…" required></label><div class="inline"><label>Сума DGT<input id="transfer-amount" inputmode="decimal" value="1" required></label><button data-action="transfer" disabled>Переказати DGT</button></div></form>
+<details><summary>Аварійне керування</summary><p id="pause-state" class="muted">—</p><div class="controls"><button data-action="dao-pause" disabled>Пауза DAO</button><button data-action="dao-unpause" disabled>Відновити DAO</button><button data-action="treasury-pause" disabled>Пауза скарбниці</button><button data-action="treasury-unpause" disabled>Відновити скарбницю</button></div></details>
+</section>
+<section class="panel"><span class="eyebrow">04 · Транзакції</span><h2>Статус останньої дії</h2><div id="tx-status" class="notice" role="status">Очікує дії користувача.</div><p id="tx-hash" class="mono"></p><p id="tx-info" class="muted"></p><h3>Контракти</h3><div id="contracts" class="contract-list"></div></section>
+</div>
+<section class="panel history"><div class="section-title"><div><span class="eyebrow">05 · Індексатор подій</span><h2>Історія операцій</h2></div><span id="index-status" class="pill">Очікування…</span></div>
+<p id="index-info" class="muted">Історія завантажується автоматично з блокчейну.</p>
+<div class="overflow"><table><thead><tr><th>Блок</th><th>Контракт / подія</th><th>Дані</th><th>Транзакція</th></tr></thead><tbody id="history-rows"></tbody></table></div>
+<div class="controls"><button id="hist-prev" class="secondary" disabled>←</button><span id="hist-page">—</span><button id="hist-next" class="secondary" disabled>→</button></div>
+</section>
+<footer>Навчальний dApp · Sepolia / Anvil · Підписання транзакцій виконується в MetaMask.</footer>
+</main>
+<script type="module" src="/app.js"></script>
+</body></html>

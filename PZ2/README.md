@@ -1,4 +1,4 @@
-# PZ2 — DAO voting (Step 7)
+# PZ2 — DAO voting (Step 8)
 
 Solidity 0.8.28, OpenZeppelin Contracts 5.2.0, Foundry. Install from the PZ2 directory in PowerShell:
 
@@ -223,3 +223,84 @@ Record all three addresses, links, screenshots and actual receipt/fee data in th
 `deployments/31337.json` and `deployments/11155111.json` are public-only manifests useful
 for Step 8. The latter can be committed along with the code after verification. Do not
 commit `.env`, keystore files, `broadcast/`, or `cache/`; these may contain sensitive material.
+
+## Step 8 — browser dApp and event indexer
+
+No contract or ABI signatures changed; `dapp/public/abi/*.json` contains the ABI exported
+from the compiled Step 6/7 production contracts. This dApp runs locally using Node.js
+and ethers.js 6.15.0. It signs only through MetaMask; the server is read-only.
+The default network and contract addresses come from `deployments/11155111.json`.
+
+### Launch after a restart (Sepolia)
+
+From the PZ2 directory:
+
+```powershell
+cd dapp
+npm ci
+npm start
+```
+
+Open http://127.0.0.1:5173/ and connect MetaMask; use exactly this origin throughout
+commit–reveal. The existing Sepolia contracts survive a computer restart. No Forge script,
+keystore import, RPC environment variable or Etherscan key is needed for the dApp.
+If the browser is on another chain, the interface disables all contract actions and
+offers to switch to Sepolia. If an older session has overridden the dApp settings,
+set `$env:DAPP_CHAIN_ID = "11155111"` and remove `DAPP_RPC_URL` to use the default RPC.
+The local service binds only to 127.0.0.1; stop it with Ctrl+C.
+
+For an optional local run, first start Anvil and deploy again (Step 7) if it was restarted.
+In a separate PowerShell in PZ2/dapp:
+```powershell
+$env:DAPP_CHAIN_ID = "31337"
+$env:DAPP_RPC_URL = "http://127.0.0.1:8545"
+npm start
+```
+Only use Anvil's public test keys locally. Never use them on Sepolia or mainnet.
+An optional `DAPP_PORT` changes the local web address; do not change origin during voting.
+
+### Demonstrate with two MetaMask test accounts
+
+On Sepolia use the already deployed administrator/proposer (600 DGT) and second voter (400 DGT).
+Ensure both accounts are available to the website; select the active account in MetaMask.
+Create one proposal to send **0.0001 ETH** to the second account, with a short description.
+Use the phase shown by the latest block; each voting phase is 180 s, execution delay 60 s.
+
+1. Administrator: connect, create proposal, choose **За**, submit Commit, confirm in MetaMask.
+2. Switch to second account; select the same proposal, choose **Проти**, submit Commit.
+   Both transactions must be mined before the Commit deadline.
+3. Wait until Reveal. Reveal as second account, then switch back and reveal as administrator;
+   both must be mined before the Reveal deadline. The amounts are historical weights (600/400).
+4. After Reveal, finalize; expect Queued because 1000 DGT participated, quorum is 200 DGT,
+   and 600 > 400. Wait until the execution button becomes available after 60 seconds;
+   execute to reserve 0.0001 ETH for the recipient.
+5. Switch to the second account, claim the reserved payment. Expected claimable = 0;
+   available treasury funds decrease by the payment amount if no other operations occurred.
+6. Demonstrate a clear error: try sending more DGT than the current account holds
+   (e.g. 5000 DGT). The contract rejects it; the UI decodes ERC20InsufficientBalance.
+   Cancel any wallet prompt if the wallet reports a failure rather than approving a reverting tx.
+
+Use screenshots from the real run: network/wallet, proposal, both commitments,
+both reveals/tally, finalization, execution/reservation, recipient claim and history/error.
+Do not show a private key, API key or unrevealed salt.
+The random 32-byte salt and support choice are saved in localStorage *before* asking
+for a signature, under chain ID + DAO address + account + proposal ID. Only the
+keccak256 commitment is sent during Commit. Keep the same browser profile and URL.
+A browser/computer restart preserves localStorage, unless data was cleared or private
+browsing was used. Keep a private backup of the salt and choice (the UI supports displaying,
+copying and entering them). Do not expose the salt before Reveal.
+
+### Indexer
+
+The Node service uses a read-only JSON-RPC provider (`DAPP_RPC_URL` override is optional).
+It reads logs from the minimum deployment transaction block in the selected manifest,
+in ranges of up to 500 blocks, and decodes events using the three ABIs.
+The cursor and deduplicated logs are saved in `dapp/.index-data/<chainId>.json`
+(ignored by Git); an anchor block hash detects a changed chain and triggers a reindex.
+The service exposes `GET /api/config` and paginated `GET /api/history?offset=0&limit=10`.
+It polls every five seconds. The browser refreshes contract state at a consistent
+block and the indexed operation history automatically; errors and incomplete
+indexing are visible rather than silently reported as success.
+This is a small single-user educational service, not a production indexer.
+
+Optional quick unit tests (no keys needed): `npm test` in dapp.

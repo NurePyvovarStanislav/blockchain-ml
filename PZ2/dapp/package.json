@@ -1,0 +1,13 @@
+{
+  "name": "pz2-dao-dapp",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "ethers": "6.15.0"
+  },
+  "private": true
+}
