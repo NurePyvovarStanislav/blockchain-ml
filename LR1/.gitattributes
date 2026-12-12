@@ -1,0 +1,3 @@
+data/synthetic/*.csv -text
+data/snapshot/*.json -text
+data/snapshot/*.csv -text
