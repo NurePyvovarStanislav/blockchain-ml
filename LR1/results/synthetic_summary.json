@@ -1,0 +1,58 @@
+{
+  "addresses": 6000,
+  "sybil": 1200,
+  "transfers": 188838,
+  "votes": 26659,
+  "groups": 63,
+  "group_min": 5,
+  "group_max": 36,
+  "train_missing_percent": {
+    "fee_median": 0.05555555555555555,
+    "median_gap_hours": 0.3888888888888889,
+    "first_source_size": 9.083333333333334,
+    "vote_delay_median_hours": 12.611111111111112,
+    "vote_delay_iqr_hours": 12.611111111111112
+  },
+  "train_median_tx": {
+    "0": 20.0,
+    "1": 20.0
+  },
+  "train_nonservice_shared_honest": 704,
+  "train_unknown_funding": 327,
+  "train_service_funding": 630,
+  "train_no_votes": 454,
+  "train_outliers_amount": 291,
+  "outlier_upper_eth": 0.50894346365375,
+  "strongest_spearman_pair": [
+    "vote_count",
+    "vote_participation"
+  ],
+  "strongest_spearman": 1.0,
+  "split_counts": {
+    "0": {
+      "train": 2880,
+      "validation": 960,
+      "test": 960
+    },
+    "1": {
+      "train": 720,
+      "validation": 240,
+      "test": 240
+    }
+  },
+  "features": [
+    "tx_count",
+    "tx_per_day",
+    "age_days",
+    "median_gap_hours",
+    "counterparty_count",
+    "first_source_size",
+    "amount_median",
+    "amount_iqr",
+    "fee_median",
+    "vote_count",
+    "vote_participation",
+    "vote_delay_median_hours",
+    "vote_delay_iqr_hours"
+  ]
+}

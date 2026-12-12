@@ -1,0 +1,23 @@
+{
+  "source": "https://hub.snapshot.org/graphql",
+  "space": "ens.eth",
+  "cutoff_utc": "2025-01-01T00:00:00+00:00",
+  "retrieved_utc": "2026-12-11T20:50:52.412554+00:00",
+  "proposal_count": 6,
+  "valid_votes": 6694,
+  "unique_addresses": 5723,
+  "min_vote_time": "2021-05-04T12:56:40+00:00",
+  "max_vote_time": "2024-10-28T08:44:36+00:00",
+  "raw_votes": 6694,
+  "invalid_votes": 0,
+  "repeated_address_proposal": 0,
+  "missing_vp": 0,
+  "license": "Public API; independent data reuse license not verified; no Sybil labels.",
+  "files": {
+    "proposals.json": "0ecc47a42a461a705cc23505f9e4df5340da62971c8648094e348be8c0b3a54e",
+    "raw_votes.json": "cc13cdaf626bf59db1d3521bd46f79ea46f7d679a29bbcfcf9d07e13a05208ce",
+    "votes.csv": "7bb66dc0f8cf2410992d56812c6908374a318eb632eeee22b3bc727b0958eb59"
+  },
+  "median_votes_per_address": 1.0,
+  "median_address_delay_hours": 24.346944444444443
+}

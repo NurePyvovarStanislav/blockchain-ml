@@ -1,0 +1,15 @@
+{
+  "source": "synthetic",
+  "seed": 20261210,
+  "addresses": 6000,
+  "license": "CC0-1.0 (proposed for generated data)",
+  "files": {
+    "features.csv": "e91c7cdbf526449d241126560b4cc78c564ef776ffc0a4929a251bbd40df4c5e",
+    "funding_links.csv": "30383d57c8016c5b18007ce97801150b66ccaf20a4af8abe40302c251df55f2f",
+    "labels.csv": "aa9b0f6a41fe994c508565b4adf00f1adc0d228f2fab535f266505f7c3256a6e",
+    "proposals.csv": "6fd8e9755d070a466afca563250eea648c71d849e9d13d9fa8ffb8bfd5a85a1e",
+    "sources.csv": "ea275fb61558c4792774154fb4de45e1217dce37a7a50af5a8070b9f0d4dfb19",
+    "transfers.csv": "95099dd00b7fc557169b1a67544152e5c04d6c5bb06933c302a912d5bdf9daa4",
+    "votes.csv": "686d0a85388b784fcdddf707a2ea6b8de999f7a82289c906a14bc19f49779a98"
+  }
+}

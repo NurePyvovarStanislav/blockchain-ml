@@ -1,0 +1,113 @@
+[
+  {
+    "id": "0x88de13f2f088390262d1d5e7db9ddff5a74d0b878fedf590a0448c32692078ba",
+    "title": "[EP 5.18] [Social] ENS DAO Steward Compensation Structure - Term 6",
+    "start": 1729688265,
+    "end": 1730120265,
+    "created": 1729688265,
+    "choices": [
+      "Yes - Approve for Term 6",
+      "No - Do Not Approve for Term 6",
+      "Abstain"
+    ],
+    "type": "single-choice",
+    "network": "1",
+    "snapshot": 21028427,
+    "space": {
+      "id": "ens.eth"
+    }
+  },
+  {
+    "id": "0x92af8549061a4bba3a7b6e35718458d719be0d541652044b67964504e32c16cd",
+    "title": "After a Successful DAO Vote, ENS decided to Launch the 1 Phase of the $gENS Distribution",
+    "start": 1709143134,
+    "end": 1709575134,
+    "created": 1709143134,
+    "choices": [
+      "I'm eligible",
+      "I'm not eligible"
+    ],
+    "type": "single-choice",
+    "network": "1",
+    "snapshot": 19327662,
+    "space": {
+      "id": "ens.eth"
+    }
+  },
+  {
+    "id": "0x3c6b192eb2e990d74125d82ef886a1ec9e7373f4f768ed5b4adc23a03c26d649",
+    "title": "[EP3.6] [Social] Election of new ENS Foundation director",
+    "start": 1682931600,
+    "end": 1683363600,
+    "created": 1682931300,
+    "choices": [
+      "Sean Murray",
+      "Alex Van de Sande",
+      "None of the above",
+      "Abstain"
+    ],
+    "type": "single-choice",
+    "network": "1",
+    "snapshot": 17164919,
+    "space": {
+      "id": "ens.eth"
+    }
+  },
+  {
+    "id": "QmfLwPbo5UwnyvkXo7emsSMDMFCr8UtJ76n87v9Rf7gEuH",
+    "title": "What option will bots prefer?",
+    "start": 1634511600,
+    "end": 1634684400,
+    "created": 1634602443,
+    "choices": [
+      "option 1",
+      "option 2",
+      "option 3"
+    ],
+    "type": "single-choice",
+    "network": "1",
+    "snapshot": 13444897,
+    "space": {
+      "id": "ens.eth"
+    }
+  },
+  {
+    "id": "QmbLws8nx6smvU3rxGPiYkQ5dbvrmGQFnjWHYia1AHLoAw",
+    "title": "ENS workshop 2021 Autumn community voting",
+    "start": 1634551200,
+    "end": 1634666400,
+    "created": 1634552593,
+    "choices": [
+      "Nfty chat by slobo.eth",
+      "EthHandle.com by premm.eth",
+      "ENS Gallery by cermak.eth",
+      "LinkENS by 0xCharChar",
+      "AMA Fans by amafans.eth",
+      "Sismo by dhadrien.eth"
+    ],
+    "type": "single-choice",
+    "network": "1",
+    "snapshot": 13441056,
+    "space": {
+      "id": "ens.eth"
+    }
+  },
+  {
+    "id": "QmW5qrWwivELsMdLViGMTmH27QQYjyqGM2PMqVwpYxL2UN",
+    "title": "How many copies should we mint for our first ENS NFT giveaway?",
+    "start": 1620126000,
+    "end": 1622804400,
+    "created": 1620132939,
+    "choices": [
+      "100 copies, raffle",
+      "Unlimited copies",
+      "No preference"
+    ],
+    "type": "single-choice",
+    "network": "1",
+    "snapshot": 12577521,
+    "space": {
+      "id": "ens.eth"
+    }
+  }
+]
