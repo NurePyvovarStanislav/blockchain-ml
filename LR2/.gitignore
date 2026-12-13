@@ -1,0 +1,14 @@
+node_modules/
+lib/
+out/
+cache/
+broadcast/
+.env
+.env.*
+!.env.example
+*.pem
+lcov.info
+__pycache__/
+*.db
+*.db-wal
+*.db-shm
