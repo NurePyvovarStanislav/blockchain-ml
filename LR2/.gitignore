@@ -14,3 +14,4 @@ __pycache__/
 *.db-shm
 /runtime/step3/
 /runtime/step4/
+/runtime/step6/

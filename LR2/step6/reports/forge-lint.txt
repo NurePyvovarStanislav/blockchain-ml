@@ -1,0 +1,80 @@
+warning[missing-events-access-control]: `currentOracle` is changed without an event but is used for access control
+    ╭▸ src/DAOGovernance.sol:408:9
+    │
+408 │         currentOracle = next;
+    │         ━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/DAOGovernance.sol:210:13
+    │
+210 │         if (block.timestamp < p.commitEnd) return State.Commit;
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/DAOGovernance.sol:211:13
+    │
+211 │         if (block.timestamp < p.revealEnd) return State.Reveal;
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/DAOGovernance.sol:213:13
+    │
+213 │         if (block.timestamp >= p.analysisEnd) return State.Expired;
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ src/DAOGovernance.sol:361:9
+    │
+361 │         registry.recordFlag(id, voter, groupId);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/DAOGovernance.sol:367:9
+    │
+367 │         emit VoteAdjusted(id, voter, groupId, b.support, oldWeight, newWeight);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ src/DAOGovernance.sol:358:59
+    │
+358 │         if (voter == address(0) || groupId == bytes32(0)) revert InvalidFlag();
+    │                                                           ━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ src/DAOGovernance.sol:360:26
+    │
+360 │         if (!b.revealed) revert VoteNotRevealed();
+    │                          ━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/DAOGovernance.sol:396:13
+    │
+396 │         if (block.timestamp < p.readyAt) revert TimelockActive(p.readyAt);
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-eth]: uncapped ETH transfer can be reentered before `_status` is updated
+   ╭▸ src/Treasury.sol:95:27
+   │
+95 │         (bool success,) = payable(msg.sender).call{value: amount}("");
+   │                           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-eth
+

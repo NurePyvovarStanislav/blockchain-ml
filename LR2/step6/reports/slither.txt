@@ -1,0 +1,76 @@
+
+Detector: incorrect-equality
+DAOGovernance.propose(address,uint256,string) (src/DAOGovernance.sol#170-196) uses a dangerous strict equality:
+	- block.number == 0 (src/DAOGovernance.sol#177)
+DAOGovernance.propose(address,uint256,string) (src/DAOGovernance.sol#170-196) uses a dangerous strict equality:
+	- supply == 0 (src/DAOGovernance.sol#180)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+
+Detector: unused-return
+GovernanceToken._update(address,address,uint256) (src/GovernanceToken.sol#41-49) ignores return value by _balancesAt[from].push(key,SafeCast.toUint208(balanceOf(from))) (src/GovernanceToken.sol#44)
+GovernanceToken._update(address,address,uint256) (src/GovernanceToken.sol#41-49) ignores return value by _balancesAt[to].push(key,SafeCast.toUint208(balanceOf(to))) (src/GovernanceToken.sol#45)
+GovernanceToken._update(address,address,uint256) (src/GovernanceToken.sol#41-49) ignores return value by _supplyAt.push(key,SafeCast.toUint208(totalSupply())) (src/GovernanceToken.sol#47)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return
+
+Detector: calls-loop
+DAOGovernance._applyMark(uint256,DAOGovernance.StoredProposal,address,bytes32) (src/DAOGovernance.sol#357-368) has external calls inside a loop: registry.recordFlag(id,voter,groupId) (src/DAOGovernance.sol#361)
+	Calls stack containing the loop:
+		DAOGovernance.submitMarks(uint256,address[],bytes32[])
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation/#calls-inside-a-loop
+
+Detector: reentrancy-events
+Reentrancy in DAOGovernance._applyMark(uint256,DAOGovernance.StoredProposal,address,bytes32) (src/DAOGovernance.sol#357-368):
+	External calls:
+	- registry.recordFlag(id,voter,groupId) (src/DAOGovernance.sol#361)
+	Event emitted after the call(s):
+	- VoteAdjusted(id,voter,groupId,b.support,oldWeight,newWeight) (src/DAOGovernance.sol#367)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+
+Detector: timestamp
+DAOGovernance._state(DAOGovernance.StoredProposal) (src/DAOGovernance.sol#208-215) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < p.commitEnd (src/DAOGovernance.sol#210)
+	- block.timestamp < p.revealEnd (src/DAOGovernance.sol#211)
+	- block.timestamp >= p.analysisEnd (src/DAOGovernance.sol#213)
+DAOGovernance.execute(uint256) (src/DAOGovernance.sol#393-401) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < p.readyAt (src/DAOGovernance.sol#396)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: pragma
+2 different versions of Solidity are used:
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Panic.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#5)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/structs/BitMaps.sol#3)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/structs/Checkpoints.sol#5)
+	- Version constraint 0.8.28 is used by:
+		-0.8.28 (src/DAOGovernance.sol#2)
+		-0.8.28 (src/GovernanceToken.sol#2)
+		-0.8.28 (src/SybilRegistry.sol#2)
+		-0.8.28 (src/Treasury.sol#2)
+		-0.8.28 (src/interfaces/IGovernanceToken.sol#2)
+		-0.8.28 (src/interfaces/ISybilRegistry.sol#2)
+		-0.8.28 (src/interfaces/ITreasury.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#different-pragma-directives-are-used
+
+Detector: low-level-calls
+Low level call in Treasury.claim() (src/Treasury.sol#88-97):
+	- (success,None) = address(msg.sender).call{value: amount}() (src/Treasury.sol#95)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+. analyzed (25 contracts with 102 detectors), 11 result(s) found
+'forge clean' running (wd: LR2)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: LR2)

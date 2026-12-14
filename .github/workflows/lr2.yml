@@ -1,0 +1,94 @@
+name: LR2 checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lr2:
+    if: github.event_name != 'push' || !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        # Test each commit in a push. PRs, manual runs and empty lists use the event SHA.
+        revision: ${{ github.event_name == 'push' && github.event.commits[0].id && github.event.commits.*.id || fromJSON(format('["{0}"]', github.sha)) }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: LR2
+    env:
+      NO_COLOR: "1"
+      PYTHONUTF8: "1"
+
+    steps:
+      - name: Checkout revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ matrix.revision }}
+          persist-credentials: false
+
+      - name: Checkout forge-std 1.9.7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: foundry-rs/forge-std
+          ref: 77041d2ce690e692d6e03cc812b57d1ddaa4d505
+          path: LR2/lib/forge-std
+          persist-credentials: false
+
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with:
+          version: v1.10.1
+          cache: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install LR2 dependencies
+        id: deps
+        run: |
+          mkdir -p runtime/step6
+          npm ci --ignore-scripts --no-audit --no-fund
+          python -m pip install -r step6/requirements.txt
+          forge --version
+          python -m slither --version
+
+      - name: Solidity tests, fuzzing and invariants
+        run: forge test | tee runtime/step6/forge-test.txt
+
+      - name: Off-chain tests and recovery on local Anvil
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: |
+          python -m unittest discover -s test -p "test_*.py" -v
+          python -m unittest discover -s test -p "oracle_recovery.py" -v
+
+      - name: Coverage (lines and branches at least 85%)
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: |
+          forge coverage --exclude-tests --report summary --report lcov | tee runtime/step6/coverage.txt
+          python step6/check_coverage.py
+
+      - name: Slither and Forge lint
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: python step6/analyze.py
+
+      - name: Save reports
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lr2-reports-${{ matrix.revision }}
+          retention-days: 14
+          if-no-files-found: error
+          path: |
+            LR2/lcov.info
+            LR2/runtime/step6/
