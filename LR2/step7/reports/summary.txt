@@ -1,0 +1,18 @@
+LR2 / demo30 / Anvil Cancun / Solc 0.8.28 / optimizer 200
+ABI: 34 state-changing entries + 4 deployments | calls and logs match
+32 votes | 30 marks | 400:600 -> 400:240 DGT | claimed 0.1 ETH
+                                       before      after      saved
+propose x1                             251756     229775      21981
+revealVote x32                        3301809    2607153     694656
+submitMarks x1                        1125032    1052014      73018
+Deployment (4 tx)                     5221379    5239492     -18113
+Setup (37 tx)                         4293117    4293117          0
+Proposal through claim (71 tx)        7010548    6220915     789633
+Total (112 tx)                       16525044   15753524     771520
+NFR-05   votes       1 mark    10 marks    30 marks    finalize
+            32       108237      401127     1052014       41472
+            52       108237      401127     1052014       41472
+Fees for 71 tx / ETH-USD 1462.78
+   1 gwei    0.006220915 ETH   9.10 USD
+  10 gwei    0.062209150 ETH   91.00 USD
+PASS | ABI, events, payment and gas limits verified

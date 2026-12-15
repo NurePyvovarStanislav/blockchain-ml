@@ -80,6 +80,7 @@ contract DAOGovernance is AccessControl, Pausable {
     // 48 + 64 + 64 + 64 + 8 = 248 bits in a single storage slot.
     struct StoredProposal {
         address proposer;
+        uint64 analysisEnd; // shares one slot with the 160-bit proposer
         address recipient;
         uint256 amount;
         uint48 snapshotBlock;
@@ -87,7 +88,6 @@ contract DAOGovernance is AccessControl, Pausable {
         uint64 revealEnd;
         uint64 readyAt;
         State outcome;
-        uint64 analysisEnd;
         uint256 quorum;
         uint256 rawFor;
         uint256 rawAgainst;
@@ -99,8 +99,10 @@ contract DAOGovernance is AccessControl, Pausable {
         string description;
     }
     struct Ballot { bytes32 commitment; bool revealed; bool support; uint256 weight; }
+    // DGT supply and checkpoints fit uint208. Keep the public Ballot and its uint256 ABI.
+    struct StoredBallot { bytes32 commitment; bool revealed; bool support; uint208 weight; }
     mapping(uint256 => StoredProposal) private _proposals;
-    mapping(uint256 => mapping(address => Ballot)) private _ballots;
+    mapping(uint256 => mapping(address => StoredBallot)) private _ballots;
 
     error InvalidConfiguration();
     error InvalidProposalInput();
@@ -259,7 +261,8 @@ contract DAOGovernance is AccessControl, Pausable {
     /// @notice Read the commitment, reveal flag, direction and original weight.
     function getBallot(uint256 id, address voter) external view returns (Ballot memory) {
         _proposal(id);
-        return _ballots[id][voter];
+        StoredBallot storage b = _ballots[id][voter];
+        return Ballot(b.commitment, b.revealed, b.support, b.weight);
     }
 
     /// @notice Return the voter's fixed historical weight for this proposal.
@@ -278,7 +281,7 @@ contract DAOGovernance is AccessControl, Pausable {
         StoredProposal storage p = _proposal(id);
         _requireState(p, State.Commit);
         if (commitment == bytes32(0)) revert InvalidCommitment();
-        Ballot storage ballot = _ballots[id][msg.sender];
+        StoredBallot storage ballot = _ballots[id][msg.sender];
         if (ballot.commitment != bytes32(0)) revert AlreadyCommitted();
         if (token.balanceAt(msg.sender, p.snapshotBlock) == 0) revert NoVotingWeight();
         ballot.commitment = commitment;
@@ -289,14 +292,14 @@ contract DAOGovernance is AccessControl, Pausable {
     function revealVote(uint256 id, bool support, bytes32 salt) external {
         StoredProposal storage p = _proposal(id);
         _requireState(p, State.Reveal);
-        Ballot storage ballot = _ballots[id][msg.sender];
+        StoredBallot storage ballot = _ballots[id][msg.sender];
         if (ballot.commitment == bytes32(0)) revert MissingCommitment();
         if (ballot.revealed) revert AlreadyRevealed();
         if (ballot.commitment != commitmentHash(id, msg.sender, support, salt)) revert CommitmentMismatch();
         uint256 weight = token.balanceAt(msg.sender, p.snapshotBlock);
         ballot.revealed = true;
         ballot.support = support;
-        ballot.weight = weight;
+        ballot.weight = SafeCast.toUint208(weight);
         ++p.revealedCount;
         if (support) {
             p.rawFor += weight;
@@ -347,16 +350,21 @@ contract DAOGovernance is AccessControl, Pausable {
         uint256 length = voters.length;
         if (length == 0 || length > MAX_MARKS_BATCH || length != groupIds.length ||
             length > a.expectedCount - a.appliedCount) revert InvalidBatch();
+        // Persist the ordered prefix once per successful batch, alongside its length.
+        bytes32 digest = a.rollingHash;
         for (uint256 i; i < length; ++i) {
-            _applyMark(id, p, voters[i], groupIds[i]);
-            a.rollingHash = keccak256(abi.encode(a.rollingHash, voters[i], groupIds[i]));
+            address voter = voters[i];
+            bytes32 groupId = groupIds[i];
+            _applyMark(id, p, voter, groupId);
+            digest = keccak256(abi.encode(digest, voter, groupId));
         }
+        a.rollingHash = digest;
         a.appliedCount += length;
     }
 
     function _applyMark(uint256 id, StoredProposal storage p, address voter, bytes32 groupId) private {
         if (voter == address(0) || groupId == bytes32(0)) revert InvalidFlag();
-        Ballot storage b = _ballots[id][voter];
+        StoredBallot storage b = _ballots[id][voter];
         if (!b.revealed) revert VoteNotRevealed();
         registry.recordFlag(id, voter, groupId);
         uint256 oldWeight = b.weight;
