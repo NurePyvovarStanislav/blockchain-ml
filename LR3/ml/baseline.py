@@ -1,10 +1,9 @@
 """Step 2. Validate the shared first funding source rule from LR1."""
-import csv
 import json
 
 import pandas as pd
 
-from .prepare import DATA, OUTPUT as STEP1, verify_files
+from .prepare import DATA, OUTPUT as STEP1, subset, verify_files
 
 OUTPUT = STEP1.parent / "step2"
 
@@ -15,14 +14,10 @@ def validation_data(folder=DATA, step1=STEP1):
         raise FileNotFoundError("Run python -m ml.prepare first")
     verify_files(folder)
     addresses = pd.read_csv(path).set_index("address", verify_integrity=True).index
-    features = pd.read_csv(folder / "features.csv", usecols=[
-        "address", "split", "first_source_size", "kind"
-    ])
-    features = features.loc[features.split == "validation"].set_index("address")
-    with (folder / "labels.csv").open(encoding="utf-8", newline="") as stream:
-        rows = [(r["address"], int(r["label"])) for r in csv.DictReader(stream)
-                if r["split"] == "validation"]
-    labels = pd.DataFrame(rows, columns=["address", "label"]).set_index("address")
+    features = subset(folder / "features.csv", "split", ["validation"],
+                      ["address", "first_source_size", "kind"]).set_index("address")
+    labels = subset(folder / "labels.csv", "split", ["validation"],
+                    ["address", "label"]).set_index("address")
     if any(not x.index.sort_values().equals(addresses.sort_values()) for x in (features, labels)):
         raise ValueError("Validation addresses differ from step 1")
     return features.loc[addresses, ["first_source_size", "kind"]], labels.loc[addresses, "label"]
