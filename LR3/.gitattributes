@@ -1,0 +1,2 @@
+# The registry stores the SHA-256 of the exact bytes (including the final LF).
+model/*.json -text

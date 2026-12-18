@@ -1,0 +1,143 @@
+{
+  "version": "lr-dbscan-v1",
+  "seed": 20261210,
+  "features": [
+    "tx_count",
+    "tx_per_day",
+    "age_days",
+    "median_gap_hours",
+    "counterparty_count",
+    "first_source_size",
+    "amount_median",
+    "amount_iqr",
+    "fee_median",
+    "vote_count",
+    "vote_delay_median_hours",
+    "vote_delay_iqr_hours",
+    "counterparty_ratio",
+    "shared_hour_rate",
+    "source_delay_std",
+    "source_vote_agreement",
+    "source_amount_std",
+    "large_nonservice",
+    "source_service",
+    "source_unknown",
+    "gap_missing",
+    "fee_missing",
+    "no_votes"
+  ],
+  "log1p": [
+    "tx_count",
+    "tx_per_day",
+    "median_gap_hours",
+    "first_source_size",
+    "amount_median",
+    "amount_iqr"
+  ],
+  "preprocessor": {
+    "median": {
+      "tx_count": 20.0,
+      "tx_per_day": 0.47156334229999997,
+      "age_days": 48.0,
+      "median_gap_hours": 35.293125,
+      "counterparty_count": 7.0,
+      "first_source_size": 1.0,
+      "amount_median": 0.14283215685,
+      "amount_iqr": 0.1670687321,
+      "fee_median": 0.0015204098445,
+      "vote_count": 4.0,
+      "vote_delay_median_hours": 35.81388889,
+      "vote_delay_iqr_hours": 14.589930554999999,
+      "counterparty_ratio": 0.4,
+      "shared_hour_rate": 0.0,
+      "source_delay_std": 9.475806206918064,
+      "source_vote_agreement": 0.6266666666666667,
+      "source_amount_std": 0.3410758048082791
+    },
+    "mean": {
+      "tx_count": 3.087541912654854,
+      "tx_per_day": 0.5095390334877543,
+      "age_days": 47.74583333333333,
+      "median_gap_hours": 3.625564530241469,
+      "counterparty_count": 7.793055555555555,
+      "first_source_size": 1.629511689981919,
+      "amount_median": 0.18137256781906397,
+      "amount_iqr": 0.21079411688246694,
+      "fee_median": 0.0015843750268829445,
+      "vote_count": 4.45,
+      "vote_delay_median_hours": 35.71232372710361,
+      "vote_delay_iqr_hours": 15.165032561634467,
+      "counterparty_ratio": 0.4191290411883726,
+      "shared_hour_rate": 0.02163289257039257,
+      "source_delay_std": 9.436087373020353,
+      "source_vote_agreement": 0.627257524640241,
+      "source_amount_std": 0.35689782947928345
+    },
+    "scale": {
+      "tx_count": 0.8813990426851878,
+      "tx_per_day": 0.4276090941099856,
+      "age_days": 19.515011582966928,
+      "median_gap_hours": 1.0891156876539707,
+      "counterparty_count": 3.833000941708181,
+      "first_source_size": 1.1887462726190026,
+      "amount_median": 0.16449305727567887,
+      "amount_iqr": 0.2038478123166975,
+      "fee_median": 0.0004953486216519142,
+      "vote_count": 3.021175268004159,
+      "vote_delay_median_hours": 9.71447088013088,
+      "vote_delay_iqr_hours": 8.841820247486929,
+      "counterparty_ratio": 0.24726764204950308,
+      "shared_hour_rate": 0.09481220867463874,
+      "source_delay_std": 1.791982885168927,
+      "source_vote_agreement": 0.09616935590503785,
+      "source_amount_std": 0.1358457358066119
+    }
+  },
+  "lr": {
+    "params": {
+      "C": 10,
+      "class_weight": null
+    },
+    "coef": [
+      0.059231771843454246,
+      0.0187436434527901,
+      -0.10541765150244034,
+      0.25659286996810465,
+      0.1237012050056464,
+      1.3249499918134007,
+      0.12406280854267396,
+      0.06434440063062229,
+      0.030974513369888993,
+      -0.08284141544112308,
+      -0.02813051064817247,
+      -0.01574623334422118,
+      -0.018009418365708716,
+      0.029404228765439022,
+      -0.5448372543175861,
+      -0.015276342372760569,
+      -0.40088147823364517,
+      -1.074107140574317,
+      -2.9582541786848497,
+      0.5899519521763902,
+      0.14308130060523006,
+      -0.1111805000642081,
+      -0.20869100158413253
+    ],
+    "intercept": -0.7849747310617502,
+    "threshold": 0.5
+  },
+  "grouping": {
+    "method": "DBSCAN",
+    "params": {
+      "eps": 0.5,
+      "min_samples": 3
+    },
+    "weights": [
+      0.15,
+      0.55,
+      0.3
+    ],
+    "scale": 8.949757673409776,
+    "shared_only": true
+  }
+}
