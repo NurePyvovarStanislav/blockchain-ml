@@ -5,3 +5,5 @@ scikit-learn==1.8.0
 joblib==1.5.3
 threadpoolctl==3.6.0
 matplotlib==3.10.8
+web3==7.16.0
+python-dotenv==1.2.1

@@ -59,12 +59,21 @@ def export():
 
 def predict(model, raw, links, votes):
     """Run on one full history window. No target labels or scenario IDs."""
+    return predict_matrix(model, matrix(model, raw), links, votes)
+
+
+def matrix(model, raw):
     if model["log1p"] != prepare.LOG:
         raise ValueError("Incompatible preprocessing")
     x = prepare.transform(raw, model["preprocessor"])[model["features"]]
     # Same precision as the matrices in steps 1 and 4.
-    x = pd.DataFrame(np.char.mod("%.12g", x.to_numpy()).astype(float),
-                     index=x.index, columns=x.columns)
+    return pd.DataFrame(np.char.mod("%.12g", x.to_numpy()).astype(float),
+                        index=x.index, columns=x.columns)
+
+
+def predict_matrix(model, x, links, votes):
+    if list(x) != model["features"]:
+        raise ValueError("Feature order mismatch")
     lr = model["lr"]
     scores = expit(x.to_numpy() @ lr["coef"] + lr["intercept"])
     candidates = x.loc[scores >= lr["threshold"]]
