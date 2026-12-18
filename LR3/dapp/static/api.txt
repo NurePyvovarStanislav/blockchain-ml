@@ -1,0 +1,18 @@
+Кворум · локальний HTTP API v1
+Базова адреса http://127.0.0.1:8787. Усі відповіді JSON, крім цієї сторінки й ресурсів UI.
+Запити GET
+/api/config — адреси, ABI, список локальних облікових записів, номер мережі й початковий блок.
+/api/decisions/{id} — base (логіт), threshold і voters[] з полями voter, profile, score (0..1),
+candidate (логічне), group (bytes32 або null), shap (словник назва → внесок у логіт).
+/api/input/{id}, /api/report/{id}, /api/model/{id} — вихідні байти JSON для SHA-256.
+id — цілий номер завершеного аналізу від 1. Приклад GET /api/decisions/1.
+Запити POST з того самого джерела, Content-Type application/json, до 32 КіБ
+/api/rpc — {"method":"eth_chainId","params":[]} → {"result":"0x7a69"}.
+Методи Ethereum з позиційними параметрами eth_chainId, eth_call, eth_getLogs, eth_blockNumber,
+eth_getBlockByNumber, eth_getTransactionReceipt та eth_sendTransaction. Останній приймає один
+об’єкт {from,to,data} лише для локальних акаунтів і методів propose, commitVote, revealVote,
+finalize, execute, claim. Повертає хеш. Запити до зовнішніх вузлів не підтримуються.
+/api/advance — {"id":2} → {"timestamp":число}. Переводить час ізольованого Anvil до наступної
+межі Commit, Reveal чи timelock для останньої пропозиції. Впливає на час усієї мережі.
+Помилки мають форму {"error":"повідомлення"}. 400 — параметри, 403 — доступ, 404 — немає
+ресурсу, 409 — фаза, цілісність або відхилення вузлом, 503 — сервіс недоступний.

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Кворум · DAO</title>
+<link rel="stylesheet" href="/style.css">
+<header><div class="wrap">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" fill="none"><path d="M2 10 17 2 32 10 17 18Z" fill="#6554ef"/><path d="M2 16 17 24 32 16M2 23 17 31 32 23" stroke="#6554ef" stroke-width="4" stroke-linejoin="round"/></svg>Кворум</div>
+  <nav><button data-tab="vote">Голосування</button><button data-tab="model" class="active">Рішення моделі</button><button data-tab="audit">Аудит</button></nav>
+  <span class="net" id="network">Anvil · 31337</span>
+  <button id="bell" title="Сповіщення" aria-label="Сповіщення"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M4 17h16c-2-3-2-5-2-8a6 6 0 0 0-12 0c0 3 0 5-2 8ZM10 20q2 3 4 0"/></svg></button>
+  <button class="primary" id="wallet">Підключити гаманець</button>
+</div></header>
+<main class="wrap">
+<div id="alert" role="alert" hidden></div>
+<div id="notice" role="status" hidden></div>
+<div class="row heading"><h1 id="title">Рішення моделі</h1><select id="proposal" aria-label="Пропозиція"></select></div>
+<div id="page">Завантаження даних з Anvil…</div>
+<footer><span>Кворум DAO · Синтетичні профілі</span><span id="height"></span><a href="/api/docs" target="_blank">Документація API ↗</a></footer>
+</main>
+<dialog id="dialog"><button id="close" aria-label="Закрити">×</button><div id="body"></div></dialog>
+<script src="/ethers.js"></script>
+<script src="/app.js"></script>
+</html>
