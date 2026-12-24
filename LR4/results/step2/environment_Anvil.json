@@ -1,0 +1,111 @@
+{
+  "startedUTC": "2026-12-24T00:58:08.903142+00:00",
+  "network": "Anvil",
+  "chainId": 31337,
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+  "cores": 8,
+  "logical": 16,
+  "ramGiB": 15.42,
+  "python": "3.14.0",
+  "packages": {
+    "web3": "7.16.0",
+    "matplotlib": "3.10.8",
+    "psutil": "7.1.3",
+    "python-docx": "1.2.0"
+  },
+  "upstream": "65cb0d77d0d920293e9028512fe0432b15d1e93d",
+  "git": "65cb0d77d0d920293e9028512fe0432b15d1e93d",
+  "forge": "forge Version: 1.10.1",
+  "client": "anvil Version: 1.10.1",
+  "blockMode": "Cancun, automine, +1 s/block",
+  "pollSeconds": 1.0,
+  "timeoutSeconds": 180,
+  "phaseSeconds": [
+    180,
+    180,
+    600,
+    60
+  ],
+  "build": "solc 0.8.28, cancun, optimizer 200, viaIR false",
+  "creationSHA256": {
+    "GovernanceToken": "1beac95e6a9df0b8ae88007b0a457b49ad82d44947c671451480cb9b4faa6055",
+    "Treasury": "ce09aba4b515cbf40b6a5115eb1b781b809b7e9ce3b424dee225876e8fc9f732",
+    "SybilRegistry": "ddaa60002830e1d3a177faec902e32220f9c3a37da97986cd1723e4c8287f68e",
+    "DAOGovernance": "19b06ea709050dd4bbf41709a841f9d153e16f249d90f6f84948a6db8670c922"
+  },
+  "fileSHA256": {
+    "LR4/experiments.csv": "b81f1015f3f9e0f9cc89984fe2708cc43deee9a3407b462c4e2c52e3c26d8b26",
+    "LR2/offchain/demo30.json": "efcb9c798be2e965b1505f4ec497cea802454a1bbca02515c58e207e8912fb1a",
+    "LR4/step2/__init__.py": "fbf1b8bc8d7d41e2b2c20f6cdbecc749fa0aea6a3b139761c113f0bb858defa3",
+    "LR4/step2/__main__.py": "1ab09c908fbee5aae3f83f217777a734525a29dd9d23b70f2594013337d328f2",
+    "LR4/step2/common.py": "a70a6b535c36b196a35b837cbcfd16a4c5b1d3be45d19a4c01ad9d98b64d852a",
+    "LR4/step2/gas.py": "1c80024d33fbc960b38d07421da8d209fcdef91799c49a83756d8bfab5b0d9cc",
+    "LR4/step2/latency.py": "89217e9d8adca467c149f3103d666eca0b6cbe63a2c45feb53cd78e93f3c7ccc",
+    "LR4/step2/report.py": "c044bd0331094e54f3e1900a393dc85d1684a82c0e872f93dd467b02137bf01c",
+    "LR4/step2/sepolia.py": "932fbea91fdf45777ab1674ce27bce17c57711a53b173524722af4c9a24d4990",
+    "LR4/step2/summary.py": "6959e4a321c9ea66fabf658df96fd7f35fe077b6183a041a8a62bc829ca02a2b",
+    "LR4/step2/test_step2.py": "02ac434bbf89ab9eeb2d793ecec34b373ac4191b1478a7a85d38d8d9a4476bed"
+  },
+  "contracts": {
+    "GovernanceToken": "0x6a272640693A0c7f969c5A3b5Ab30b734a3028eb",
+    "Treasury": "0x7B986161b6cce199D9525ce4d245E93c5EDc6B55",
+    "SybilRegistry": "0x3F8d03b8D1480C2DA27221C957d5A11281eA8642",
+    "DAOGovernance": "0x8B85f536e7B1214eA0A1cC11Ce41A6c95AecDaa2"
+  },
+  "modelSHA256": "0x520af57d0417dbd0e5b835fc929e0b7ad20a091d5057436eff0a5474d98e7e3f",
+  "rounds": [
+    {
+      "id": 1,
+      "status": "done",
+      "hashes": {
+        "model": "0x520af57d0417dbd0e5b835fc929e0b7ad20a091d5057436eff0a5474d98e7e3f",
+        "snapshot": "0x9600a212df6b615d8967b7944f30616c6bb3bfb5faab603b3435fd8ec8b95117",
+        "report": "0x0047d388e2267d9b8c912e2d561e48425e044bed814091404c8cccd2ad1adaa2",
+        "marks": "0x8c4fa4e76ca2645f598097f4e92c2b6613d5bb0580c02bd1542e5b11713a7c03"
+      }
+    },
+    {
+      "id": 2,
+      "status": "done",
+      "hashes": {
+        "model": "0x520af57d0417dbd0e5b835fc929e0b7ad20a091d5057436eff0a5474d98e7e3f",
+        "snapshot": "0xba4cda0511b1a71fd90d96ed2c89d856c05f8493bc106b3a2f475747e3eaa195",
+        "report": "0x71569d97cc5dc5d8c05bae4c722e4ce3d52f04bdc5a8468179615725825b2fd7",
+        "marks": "0x91cf21e91fbda66d9f0f1aa11052e522ed7338c3af45bf9af027c651f30fd677"
+      }
+    },
+    {
+      "id": 3,
+      "status": "done",
+      "hashes": {
+        "model": "0x520af57d0417dbd0e5b835fc929e0b7ad20a091d5057436eff0a5474d98e7e3f",
+        "snapshot": "0x496df00837ef6fa013b27f7e4700db3e08ae4d709a2dda8c3e13fe6352681333",
+        "report": "0x40edb86a4edb861a268e717df5eef40a5fae48ea4397759ba9f0208ce29a5871",
+        "marks": "0x53b3c753f6549158944782a55ff10f8a6c5735987a4930f588ef78764dd38865"
+      }
+    },
+    {
+      "id": 4,
+      "status": "done",
+      "hashes": {
+        "model": "0x520af57d0417dbd0e5b835fc929e0b7ad20a091d5057436eff0a5474d98e7e3f",
+        "snapshot": "0x0028494b0ce163f167c7c767432f209de938f47449e251581809fe01a4403f94",
+        "report": "0x8204681f4364f0280e84b50c9431d49a799ec37257fc43eafe13b0c1ca5401c4",
+        "marks": "0xb6e1ab78ee0ef4686a91c48ef7027a1b59c0f0b6fa23815fadd1192caa73a35a"
+      }
+    },
+    {
+      "id": 5,
+      "status": "done",
+      "hashes": {
+        "model": "0x520af57d0417dbd0e5b835fc929e0b7ad20a091d5057436eff0a5474d98e7e3f",
+        "snapshot": "0x0d480166de590354971b544d0158a9651bbe6a2ce89bc28ca89f79fdc385e39e",
+        "report": "0xdf5e29c44fd64efcaa24fcdbbb1f511b9b9292410088ab7382498f177c3c0063",
+        "marks": "0xa8e981bceae6a6473c27f592c6b05be05aad3c6b3ff1c92d86ea99524d02535a"
+      }
+    }
+  ],
+  "finishedUTC": "2026-12-24T00:58:12.739325+00:00",
+  "gasFinishedUTC": "2026-12-24T00:58:59.261369+00:00"
+}

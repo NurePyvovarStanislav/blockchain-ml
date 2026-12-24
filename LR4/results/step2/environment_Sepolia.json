@@ -1,0 +1,128 @@
+{
+  "startedUTC": "2026-12-24T01:54:38.913764+00:00",
+  "network": "Sepolia",
+  "chainId": 11155111,
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD",
+  "cores": 8,
+  "logical": 16,
+  "ramGiB": 15.42,
+  "python": "3.14.0",
+  "packages": {
+    "web3": "7.16.0",
+    "matplotlib": "3.10.8",
+    "psutil": "7.1.3",
+    "python-docx": "1.2.0"
+  },
+  "upstream": "65cb0d77d0d920293e9028512fe0432b15d1e93d",
+  "git": "65cb0d77d0d920293e9028512fe0432b15d1e93d",
+  "forge": "forge Version: 1.10.1",
+  "client": "Sepolia HTTPS RPC",
+  "blockMode": "public",
+  "pollSeconds": 1.0,
+  "timeoutSeconds": 180,
+  "phaseSeconds": [
+    180,
+    180,
+    600,
+    60
+  ],
+  "build": "solc 0.8.28, cancun, optimizer 200, viaIR false",
+  "creationSHA256": {
+    "GovernanceToken": "1beac95e6a9df0b8ae88007b0a457b49ad82d44947c671451480cb9b4faa6055",
+    "Treasury": "ce09aba4b515cbf40b6a5115eb1b781b809b7e9ce3b424dee225876e8fc9f732",
+    "SybilRegistry": "ddaa60002830e1d3a177faec902e32220f9c3a37da97986cd1723e4c8287f68e",
+    "DAOGovernance": "19b06ea709050dd4bbf41709a841f9d153e16f249d90f6f84948a6db8670c922"
+  },
+  "fileSHA256": {
+    "LR4/experiments.csv": "b81f1015f3f9e0f9cc89984fe2708cc43deee9a3407b462c4e2c52e3c26d8b26",
+    "LR2/offchain/demo30.json": "efcb9c798be2e965b1505f4ec497cea802454a1bbca02515c58e207e8912fb1a",
+    "LR4/step2/__init__.py": "fbf1b8bc8d7d41e2b2c20f6cdbecc749fa0aea6a3b139761c113f0bb858defa3",
+    "LR4/step2/__main__.py": "1ab09c908fbee5aae3f83f217777a734525a29dd9d23b70f2594013337d328f2",
+    "LR4/step2/common.py": "a70a6b535c36b196a35b837cbcfd16a4c5b1d3be45d19a4c01ad9d98b64d852a",
+    "LR4/step2/gas.py": "1c80024d33fbc960b38d07421da8d209fcdef91799c49a83756d8bfab5b0d9cc",
+    "LR4/step2/latency.py": "89217e9d8adca467c149f3103d666eca0b6cbe63a2c45feb53cd78e93f3c7ccc",
+    "LR4/step2/report.py": "c044bd0331094e54f3e1900a393dc85d1684a82c0e872f93dd467b02137bf01c",
+    "LR4/step2/sepolia.py": "932fbea91fdf45777ab1674ce27bce17c57711a53b173524722af4c9a24d4990",
+    "LR4/step2/summary.py": "6959e4a321c9ea66fabf658df96fd7f35fe077b6183a041a8a62bc829ca02a2b",
+    "LR4/step2/test_step2.py": "02ac434bbf89ab9eeb2d793ecec34b373ac4191b1478a7a85d38d8d9a4476bed"
+  },
+  "contracts": {
+    "GovernanceToken": "0x7a762241862961e13D3B25dce09e4A027409A964",
+    "Treasury": "0x528c87d1750daEfbe22483F870b94dA1D5BEB555",
+    "SybilRegistry": "0x0255af37330Ca4577371Dc76cAfC2dB9392C7386",
+    "DAOGovernance": "0xef50cFbEa78eaf6DF588eD9b166145be154B525e"
+  },
+  "modelSHA256": "0x0eb50d33dff4fefb24542c210cb143da9f735850dccd855049c9007a2a2f8525",
+  "resumeFileSHA256": {
+    "LR4/experiments.csv": "b81f1015f3f9e0f9cc89984fe2708cc43deee9a3407b462c4e2c52e3c26d8b26",
+    "LR2/offchain/demo30.json": "efcb9c798be2e965b1505f4ec497cea802454a1bbca02515c58e207e8912fb1a",
+    "LR4/step2/__init__.py": "fbf1b8bc8d7d41e2b2c20f6cdbecc749fa0aea6a3b139761c113f0bb858defa3",
+    "LR4/step2/__main__.py": "8628b12e5a7d3805ad79446028c175447f5e93ce0fe787cf1b4c97f4d581d841",
+    "LR4/step2/common.py": "a70a6b535c36b196a35b837cbcfd16a4c5b1d3be45d19a4c01ad9d98b64d852a",
+    "LR4/step2/gas.py": "1c80024d33fbc960b38d07421da8d209fcdef91799c49a83756d8bfab5b0d9cc",
+    "LR4/step2/latency.py": "500c6fe64c476e06a247e8ba214cd5b8e7fc5cbbdbe430ed859654cb7d299321",
+    "LR4/step2/report.py": "608e27f3182be54ce56e516292be46ea3761b83163309ab706c7ca7eaa8d213e",
+    "LR4/step2/sepolia.py": "876c9f42ef92845d24eed12965259051467d48521fd66ba9f4f36624e9988f4a",
+    "LR4/step2/summary.py": "f4454b29a5a3099beb2498945563f3a8ca66abd21dc5e198d311bbc6c3cc3d7e",
+    "LR4/step2/test_step2.py": "ef5a64deea147de1435260d88e209970aaffbd3adc24315b00ceafc5ffcaad48",
+    "LR4/step2/visibility.py": "f891c3f06e392c7bebf7be288d8c6627d05b5f72b793854a230bfb5dbfc642fc"
+  },
+  "rounds": [
+    {
+      "id": 2,
+      "status": "done",
+      "hashes": {
+        "model": "0x0eb50d33dff4fefb24542c210cb143da9f735850dccd855049c9007a2a2f8525",
+        "snapshot": "0x6793a629de437abbfc2cee21ae8ec959c96612495f25cb42e7b1e0082eff4495",
+        "report": "0x1e3e348d254f77a2ae1f16b92880760249ed51ae0193c1a9e2a3c56318745a58",
+        "marks": "0x2453dfcc621e1b87bd7c273cb56f01d9999f72653a1a01827bb086fef1efe895"
+      }
+    },
+    {
+      "id": 3,
+      "status": "missed_commit"
+    },
+    {
+      "id": 4,
+      "status": "done",
+      "hashes": {
+        "model": "0x0eb50d33dff4fefb24542c210cb143da9f735850dccd855049c9007a2a2f8525",
+        "snapshot": "0x53c38c9ea20253992476a81266720394ee80e8928fb9f86e99ccd420630fc373",
+        "report": "0xd54dbc999e0f0d09eb306e98489d0e79718d87e70c1b3c028b971e817419bb10",
+        "marks": "0x9b4c674628a3f690e1ef86bbaa72afbca455f47ab1e57cc2a1c07f8bc9d699d4"
+      }
+    },
+    {
+      "id": 5,
+      "status": "done",
+      "hashes": {
+        "model": "0x0eb50d33dff4fefb24542c210cb143da9f735850dccd855049c9007a2a2f8525",
+        "snapshot": "0x03c23f749c7668b5c9dd70c3df5c2b7527d1859ebeb1be2b61f4dd21e5bd58a6",
+        "report": "0x150192a7b0e17a428025a289799ccfe5f505080f2884ee05dfdda605be33a2d2",
+        "marks": "0x24b76b2af676543e89b83f50bedde2cbdb5f76780cb6e76e8b1edf772d4f728a"
+      }
+    },
+    {
+      "id": 6,
+      "status": "done",
+      "hashes": {
+        "model": "0x0eb50d33dff4fefb24542c210cb143da9f735850dccd855049c9007a2a2f8525",
+        "snapshot": "0xbf2f3ee5560e3d2e131a79a01f3628fc5763ee8677652c72099ae80f1998acf7",
+        "report": "0xe284584655c510efc2628518eeeb1ae35c8870b81dcaa1d61236c8e01135686d",
+        "marks": "0xc6a661aefd707e2f31c09a2b3ea1146fbc164e81017b5b49edf7550bb001eb6c"
+      }
+    },
+    {
+      "id": 7,
+      "status": "done",
+      "hashes": {
+        "model": "0x0eb50d33dff4fefb24542c210cb143da9f735850dccd855049c9007a2a2f8525",
+        "snapshot": "0xa8684b5d9a9aa6491bab54404fdea74d5c770c10fdf80c4aee2a98227fa1bfdf",
+        "report": "0x153e27788f149e5997fdb3df211d73a7f93224bbd430cf4c8ddee868c47188a3",
+        "marks": "0x94a92eea57b14b4b37a78f8d5e6d7cfbda11e5bac6fbfd8262371460e6aa657d"
+      }
+    }
+  ],
+  "finishedUTC": "2026-12-24T02:52:15.155807+00:00"
+}

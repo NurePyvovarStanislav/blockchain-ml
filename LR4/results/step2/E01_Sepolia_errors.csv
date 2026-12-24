@@ -1,0 +1,2 @@
+﻿experiment,network,repeat,proposal,label,method,utc,status,hash,error
+E01,Sepolia,2,3,p3.propose,propose,2026-12-24T02:03:25.805636+00:00,error,0xcec3e1c7fff8210b7585bdb478ea9172762118eb4a2107431dc1344335271596,p3.propose | eth_call | RPC 3 (contract reverted)
