@@ -4,3 +4,4 @@ __pycache__/
 .env
 /results/*.zip
 /results/step2/*.docx
+/results/step3/*.docx
