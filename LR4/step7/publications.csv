@@ -1,0 +1,8 @@
+source,dataset,scope,method,sybil,total,precision,recall,f1,location,url
+5,BAB,filtered dataset,SVM,23240,193701,0.6203,0.0329,0.0624,IV-A and Table I,https://arxiv.org/pdf/2505.09313#page=5
+5,BAB,filtered dataset,LightGBM,23240,193701,0.7821,0.7150,0.7470,IV-A and Table I,https://arxiv.org/pdf/2505.09313#page=5
+5,BAB,filtered dataset,Subgraph-based LightGBM,23240,193701,0.9428,0.9182,0.9303,IV-A and Table I,https://arxiv.org/pdf/2505.09313#page=5
+6,Hop Airdrop,sampled addresses,LR,500,1000,0.93,0.59,0.73,6.2 and Tables 3-4,https://ira.lib.polyu.edu.hk/bitstream/10397/116150/1/s10586-025-05746-7.pdf#page=11
+6,Hop Airdrop,sampled addresses,RF,500,1000,0.83,0.55,0.66,6.2 and Tables 3-4,https://ira.lib.polyu.edu.hk/bitstream/10397/116150/1/s10586-025-05746-7.pdf#page=11
+6,Hop Airdrop,sampled addresses,GNN,500,1000,0.88,0.66,0.76,6.2 and Tables 3-4,https://ira.lib.polyu.edu.hk/bitstream/10397/116150/1/s10586-025-05746-7.pdf#page=11
+7,ZKsync,manually selected for tuning,Sybil score,85,98,,,0.9492,III-C p. 7,https://journals.pan.pl/Content/138485/18_5320_Kaczynski_L_sk1.pdf#page=7
