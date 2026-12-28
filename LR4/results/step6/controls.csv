@@ -1,0 +1,11 @@
+experiment,condition,repeat,utc,metric,value,unit,status,control,observed
+E12-extra,api,1,2026-12-28T14:11:32.199605+00:00,rejected,1,case,OK,HTTP 200 / 31337,HTTP 403
+E12-extra,model,1,2026-12-28T14:11:32.199621+00:00,rejected,1,case,OK,lr-dbscan-v1,Model SHA-256 mismatch
+E12-extra,api,2,2026-12-28T14:11:59.242232+00:00,rejected,1,case,OK,HTTP 200 / 31337,HTTP 403
+E12-extra,model,2,2026-12-28T14:11:59.242248+00:00,rejected,1,case,OK,lr-dbscan-v1,Model SHA-256 mismatch
+E12-extra,api,3,2026-12-28T14:12:28.320829+00:00,rejected,1,case,OK,HTTP 200 / 31337,HTTP 403
+E12-extra,model,3,2026-12-28T14:12:28.320843+00:00,rejected,1,case,OK,lr-dbscan-v1,Model SHA-256 mismatch
+E12-extra,api,4,2026-12-28T14:12:55.724287+00:00,rejected,1,case,OK,HTTP 200 / 31337,HTTP 403
+E12-extra,model,4,2026-12-28T14:12:55.724301+00:00,rejected,1,case,OK,lr-dbscan-v1,Model SHA-256 mismatch
+E12-extra,api,5,2026-12-28T14:13:23.670263+00:00,rejected,1,case,OK,HTTP 200 / 31337,HTTP 403
+E12-extra,model,5,2026-12-28T14:13:23.670279+00:00,rejected,1,case,OK,lr-dbscan-v1,Model SHA-256 mismatch
