@@ -5,3 +5,4 @@ __pycache__/
 /results/*.zip
 /results/step2/*.docx
 /results/step3/*.docx
+/results/step4/*.docx

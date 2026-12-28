@@ -1,0 +1,53 @@
+{
+  "rule": {
+    "k": 3,
+    "include_services": false
+  },
+  "classifiers": {
+    "RF": [
+      {
+        "n_estimators": 100,
+        "max_depth": null,
+        "class_weight": null
+      },
+      0.4,
+      [
+        56,
+        116
+      ]
+    ],
+    "HGB": [
+      {
+        "max_depth": 3,
+        "class_weight": null
+      },
+      0.4,
+      [
+        40,
+        71
+      ]
+    ]
+  },
+  "lr": {
+    "C": 10,
+    "class_weight": null
+  },
+  "threshold": 0.5,
+  "grouping": {
+    "method": "DBSCAN",
+    "params": {
+      "eps": 0.5,
+      "min_samples": 3
+    },
+    "weights": [
+      0.15,
+      0.55,
+      0.3
+    ],
+    "scale": 8.949757673409776,
+    "shared_only": true
+  },
+  "blocks": 767,
+  "seed": 20261210,
+  "replicates": 2000
+}

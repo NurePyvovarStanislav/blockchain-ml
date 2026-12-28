@@ -1,0 +1,143 @@
+{
+  "version": "lr-dbscan-v2",
+  "seed": 20261210,
+  "features": [
+    "tx_count",
+    "tx_per_day",
+    "age_days",
+    "median_gap_hours",
+    "counterparty_count",
+    "first_source_size",
+    "amount_median",
+    "amount_iqr",
+    "fee_median",
+    "vote_count",
+    "vote_delay_median_hours",
+    "vote_delay_iqr_hours",
+    "counterparty_ratio",
+    "shared_hour_rate",
+    "source_delay_std",
+    "source_vote_agreement",
+    "source_amount_std",
+    "large_nonservice",
+    "source_service",
+    "source_unknown",
+    "gap_missing",
+    "fee_missing",
+    "no_votes"
+  ],
+  "log1p": [
+    "tx_count",
+    "tx_per_day",
+    "median_gap_hours",
+    "first_source_size",
+    "amount_median",
+    "amount_iqr"
+  ],
+  "preprocessor": {
+    "median": {
+      "tx_count": 20.0,
+      "tx_per_day": 0.47156334229999997,
+      "age_days": 48.0,
+      "median_gap_hours": 35.293125,
+      "counterparty_count": 7.0,
+      "first_source_size": 1.0,
+      "amount_median": 0.14283215685,
+      "amount_iqr": 0.1670687321,
+      "fee_median": 0.0015204098445,
+      "vote_count": 4.0,
+      "vote_delay_median_hours": 35.81388889,
+      "vote_delay_iqr_hours": 14.589930554999999,
+      "counterparty_ratio": 0.4,
+      "shared_hour_rate": 0.0,
+      "source_delay_std": 9.475806206918064,
+      "source_vote_agreement": 0.6266666666666667,
+      "source_amount_std": 0.3410758048082791
+    },
+    "mean": {
+      "tx_count": 3.087541912654854,
+      "tx_per_day": 0.5095390334877543,
+      "age_days": 47.74583333333333,
+      "median_gap_hours": 3.625564530241469,
+      "counterparty_count": 7.793055555555555,
+      "first_source_size": 1.629511689981919,
+      "amount_median": 0.18137256781906397,
+      "amount_iqr": 0.21079411688246694,
+      "fee_median": 0.0015843750268829445,
+      "vote_count": 4.45,
+      "vote_delay_median_hours": 35.71232372710361,
+      "vote_delay_iqr_hours": 15.165032561634467,
+      "counterparty_ratio": 0.4191290411883726,
+      "shared_hour_rate": 0.02163289257039257,
+      "source_delay_std": 9.436087373020353,
+      "source_vote_agreement": 0.627257524640241,
+      "source_amount_std": 0.35689782947928345
+    },
+    "scale": {
+      "tx_count": 0.8813990426851878,
+      "tx_per_day": 0.4276090941099856,
+      "age_days": 19.515011582966928,
+      "median_gap_hours": 1.0891156876539707,
+      "counterparty_count": 3.833000941708181,
+      "first_source_size": 1.1887462726190026,
+      "amount_median": 0.16449305727567887,
+      "amount_iqr": 0.2038478123166975,
+      "fee_median": 0.0004953486216519142,
+      "vote_count": 3.021175268004159,
+      "vote_delay_median_hours": 9.71447088013088,
+      "vote_delay_iqr_hours": 8.841820247486929,
+      "counterparty_ratio": 0.24726764204950308,
+      "shared_hour_rate": 0.09481220867463874,
+      "source_delay_std": 1.791982885168927,
+      "source_vote_agreement": 0.09616935590503785,
+      "source_amount_std": 0.1358457358066119
+    }
+  },
+  "lr": {
+    "params": {
+      "C": 1,
+      "class_weight": null
+    },
+    "coef": [
+      0.05039534607613737,
+      0.019075422366660846,
+      -0.10013652754487189,
+      0.24544655125397769,
+      0.12483071440697219,
+      0.9794266223126724,
+      0.12375335219724756,
+      0.06518197695618946,
+      0.02956208646256684,
+      -0.08250211634042598,
+      -0.030884020178885453,
+      -0.01601601031772263,
+      -0.01970727079681433,
+      0.049073856528911726,
+      -0.535896668300183,
+      -0.00041640823075153794,
+      -0.3825775615345695,
+      -0.6352114024959409,
+      -2.0576981410862443,
+      0.5813452700332201,
+      0.09224433113665491,
+      -0.07312184413896086,
+      -0.20657228260816393
+    ],
+    "intercept": -1.0516543537871634,
+    "threshold": 0.5
+  },
+  "grouping": {
+    "method": "DBSCAN",
+    "params": {
+      "eps": 0.5,
+      "min_samples": 3
+    },
+    "weights": [
+      0.15,
+      0.55,
+      0.3
+    ],
+    "scale": 8.949757673409776,
+    "shared_only": true
+  }
+}

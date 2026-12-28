@@ -1,0 +1,42 @@
+{
+  "chain": 31337,
+  "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "receipts": [
+    {
+      "action": "deploy",
+      "tx": "0x755e73178cec898507b507d55712c7c508bf6c8c846f0d8ac05fb977a0173173",
+      "block": 1,
+      "status": 1,
+      "gas": 563169
+    },
+    {
+      "action": "register lr-dbscan-v1",
+      "tx": "0x8df8e392a7a9d267e6c867253176fc0542bc5aa8e553a90f8b90f0d7c8042790",
+      "block": 2,
+      "status": 1,
+      "gas": 48316
+    },
+    {
+      "action": "register lr-dbscan-v2",
+      "tx": "0xda6e160c525bee78dfde819ed21b97d683d7e0beb8f13de7404ee738d6867630",
+      "block": 3,
+      "status": 1,
+      "gas": 48316
+    },
+    {
+      "action": "activate lr-dbscan-v1",
+      "tx": "0x491844ec4be20e608586095885a0982c91a1dff3e939439417c6e6ed825a5e53",
+      "block": 4,
+      "status": 1,
+      "gas": 49399
+    }
+  ],
+  "active": "lr-dbscan-v1",
+  "model_hashes": {
+    "lr-dbscan-v1": "fd6dab2d81124c08d91c3a08efa10fda1685b8faea00545c8a1785f4a307d912",
+    "lr-dbscan-v2": "274c8c00bade6d42b7ccf566414ada9c4b2b800f36f1fc4cb73d0d9cadb77f2a"
+  },
+  "input_sha256": "b8705a139ed61133a9ab1505160f2d9e104024e0c1bec552b61fcd8ede866b35",
+  "identical_groups": 4,
+  "changed_marks": 7
+}

@@ -1,0 +1,83 @@
+{
+  "system": "Windows",
+  "cpu": "Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz",
+  "logical": 8,
+  "physical": 4,
+  "math_threads": 1,
+  "python": "3.14.11",
+  "packages": {
+    "scikit-learn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scipy": "1.17.0",
+    "threadpoolctl": "3.6.0",
+    "matplotlib": "3.10.8",
+    "python-docx": "1.2.0",
+    "web3": "7.16.0"
+  },
+  "foundry": {
+    "forge": "forge Version: 1.11.0",
+    "anvil": "anvil Version: 1.11.0"
+  },
+  "seeds": [
+    20261210,
+    20261211,
+    20261212,
+    20261213,
+    20261214
+  ],
+  "dataset": {
+    "features.csv": "e91c7cdbf526449d241126560b4cc78c564ef776ffc0a4929a251bbd40df4c5e",
+    "funding_links.csv": "30383d57c8016c5b18007ce97801150b66ccaf20a4af8abe40302c251df55f2f",
+    "labels.csv": "aa9b0f6a41fe994c508565b4adf00f1adc0d228f2fab535f266505f7c3256a6e",
+    "proposals.csv": "6fd8e9755d070a466afca563250eea648c71d849e9d13d9fa8ffb8bfd5a85a1e",
+    "sources.csv": "ea275fb61558c4792774154fb4de45e1217dce37a7a50af5a8070b9f0d4dfb19",
+    "transfers.csv": "95099dd00b7fc557169b1a67544152e5c04d6c5bb06933c302a912d5bdf9daa4",
+    "votes.csv": "686d0a85388b784fcdddf707a2ea6b8de999f7a82289c906a14bc19f49779a98"
+  },
+  "sha256_lf": {
+    "LR4/step4/__init__.py": "8f3ef3109626026d408b61e6abddaaa24b334c58b7534512530da636451d1590",
+    "LR4/step4/__main__.py": "79937be717df317a6ab1d9426f5a1f2c6ac6d20d15aa187a0e88d2ee61ae7489",
+    "LR4/step4/charts.py": "983aaf269b0316de55c84e7f1264e3482b25849c2c6511113ba353fe852e5be4",
+    "LR4/step4/common.py": "b2f583e7237ad8fbee326943ddc9424ec0f8f6a1d23ee3bb0c247fc2055bafaa",
+    "LR4/step4/quality.py": "ea706af9ce45d38dc39a73b357ba985089f5bed17787af31c1f214d08ecbe7b9",
+    "LR4/step4/registry.py": "a0c225287e4ae0e8a2a99a12047fd2f4e171663aa1a61121d91cfa21d6db549d",
+    "LR4/step4/report.py": "f09edec4e7e3282f7dc1118108442e81f6b2ea4e52ef3bd2fd73174e4d27486c",
+    "LR4/step4/sensitivity.py": "24806ed92b5c196b9b5ec28dec2ce5f15b2274e607b69c1133de25b97f0d8104",
+    "LR4/step4/speed.py": "855899a84d963a13693f9e29b891e8089aa3dc2eadf94e96943b1ec6c6160b6b",
+    "LR4/step4/summary.py": "695fbba12859ee611cbac84a73ff9dbdeaa2efda76955abd7fa7de91eff2db15",
+    "LR4/step4/test_step4.py": "7d1d96cab2d19089a10fa0d842ea597634da4a1d3fefe77af4bae79d9f4b360a",
+    "LR3/ml/__init__.py": "5aa8d7815d79d0e73a81fe91bae77e712ce7c4ec09f157797b1f262198c4474b",
+    "LR3/ml/baseline.py": "45fd344e5a145a1d6d8dd34e2216eefb986676e4b663ee1b3b159a209e72f6f4",
+    "LR3/ml/evaluate.py": "6f573bdbc506da39e092e5b2152917ad6d20978e40a29a3784fb68c29f1e4e6f",
+    "LR3/ml/grouping.py": "b433c686ea86e475b9fd1760e825cd28f7a27bb9ac27060432fc1d1d3141f7f5",
+    "LR3/ml/plots.py": "fa900d21101e2085ebc691e5117ae358af8e3e7b077966d5323835f94d903f83",
+    "LR3/ml/prepare.py": "3cbe765365e26261bab11adbbec8398d408959d41b0a3d6915a281069c037a15",
+    "LR3/ml/register.py": "5ec5d795650c3221859deaa3df09a969fbc934b533ad00af040b377a779e4c9c",
+    "LR3/ml/train.py": "cc97fbc2431067a28a6af024d025d999658693fc74bb241e519874a2501391ea",
+    "LR3/ml/version.py": "338bb84cf6830fb18db5637ebe40a75ba33c6ac10b380621d9df00addfa72fbb",
+    "LR3/oracle/demo.py": "6f92f134f9a7c999043cf5dec5b1f43ec77303ce6db8f1c068d86cae87f4d100",
+    "LR3/oracle/chain.py": "f79da540fff3bd947429ddd20441b1897c6f8377b870080d501e52566ce4b53f",
+    "LR2/src/SybilRegistry.sol": "673e8ae6d32fc0a51bb6ca96c3e33e3e280e68383dec6b7fef969215755f9457",
+    "LR4/experiments.csv": "7d6eb5a14fdff90ecfea568af3ed675541e46cc6a06298cd687470c80a3c7bd5"
+  },
+  "data_sha256": {
+    "e05_runs.csv": "e1622eaf2786392a37c6d295dba9a7d8dfb64bfc1822499aefb17ad8c4217919",
+    "e06_runs.csv": "5af843a600d71db2f890a1851cf19dfa048d0c52df406ed05ba34e9f306d1168",
+    "e07_runs.csv": "24ccfe7ea1044b446e0b6df6d10ffecf7d956dfc70092e4d29468c8d3dc496eb",
+    "e08_runs.csv": "7cdee4255e458a8c53bbe917628f6b4f954f36e8c075fc51677a312558ac7624",
+    "e09_runs.csv": "ffb81e38ed6a9b4a40b39440eee5e660c169a79441355c4e7e2e7ea447b1d926",
+    "e05_predictions.csv": "9961c538a4f5b2210d38b3e44ad2bfd327f5de23175a3651edc9cbd5d4d36524",
+    "e05_bootstrap.csv": "473b78609ab3caa039f68792798d15d422aa4e4b2ed74e66fcf3b4697a853813",
+    "e05_intervals.csv": "7c77fca7880a09ff77bbb2ad614531319ee5aa4cf47930a0dc8330ac9797c978",
+    "e05_config.json": "3702718c00f4471a223d71e1b28a254e4c8cae795c3aef140433628463c4a56f",
+    "e06_profiles.csv": "bbf0fa040e71fb4093fd32080062173353028dd8e5019b40b655f5577c2d7e2b",
+    "e07_ranks.csv": "05a94130f8fa2969b10215e90fa0e2abffed4dadaebc39685a055aec770bc2a6",
+    "e08_first_percent.csv": "ffbdc4b0c0e247ddacf27913dd919e14592687ea0e238392271be1a5526796eb",
+    "e09_registry.json": "71ed7efb27e82c5c7d57acbad64678e4dceb641f1620836e7de4e853e6da9aca",
+    "e09_groups.csv": "a5aa291ab60f47f3b3f5ad8b51d7c740e5f6c07b6ec2d2f76b05b4aae59864ae",
+    "lr-dbscan-v1.json": "fd6dab2d81124c08d91c3a08efa10fda1685b8faea00545c8a1785f4a307d912",
+    "lr-dbscan-v2.json": "274c8c00bade6d42b7ccf566414ada9c4b2b800f36f1fc4cb73d0d9cadb77f2a",
+    "e09_input.json": "b8705a139ed61133a9ab1505160f2d9e104024e0c1bec552b61fcd8ede866b35"
+  }
+}
